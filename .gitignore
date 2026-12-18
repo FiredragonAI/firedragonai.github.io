@@ -11,3 +11,4 @@ android/*
 store/
 node_modules/
 .wrangler/
+layout-check/
