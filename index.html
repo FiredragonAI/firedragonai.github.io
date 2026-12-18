@@ -209,6 +209,10 @@
   .banner { display: flex; gap: .5rem; align-items: center; background: var(--accent-soft); color: var(--fg); padding: .375rem .25rem .375rem 1rem; font-size: .875rem; }
   .banner > .icon { color: var(--accent-ink); }
   .banner .msg { flex: 1; }
+  .banner { flex-wrap: wrap; }
+  .banner .msg { flex: 1 1 12rem; }
+  .banner .ibtn { order: 2; }
+  .banner .btn { order: 3; margin: 0 0 .25rem 2rem; padding: .25rem .875rem; background: var(--panel); }
   .editbar, .rangebar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .5rem 1rem; background: var(--panel-soft); border-bottom: 1px solid var(--line); }
   .rangebar span { flex: 1 1 10rem; font-size: .875rem; }
   .editbar .btn.on { background: var(--accent-soft); border-color: var(--accent); }
@@ -566,6 +570,7 @@
   <div class="banner" id="banner" role="alert" hidden>
     <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
     <div class="msg" id="bannerMsg"></div>
+    <button class="btn" id="bannerAct" type="button" hidden></button>
     <button class="ibtn" id="bannerClose" type="button" data-i18n-aria="close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
   <div class="editbar" id="editBar" hidden>
@@ -853,7 +858,7 @@
       hdQuota: 'Today’s free natural-voice characters are used up, so the phone’s voice reads on. They come back tomorrow.',
       hdFull: 'Natural voices have reached today’s limit for everyone, so the phone’s voice reads on. Back tomorrow.',
       hdOffline: 'The natural voice can’t be reached right now, so the phone’s voice reads instead.',
-      hdVoiceShort: (v) => `${v} (natural voice)`, hdTurnOn: 'Turn on', hdConsentTitle: 'Turn on natural voices?',
+      hdVoiceShort: (v) => `${v} (natural voice)`, hdUseNow: 'Use natural voices', hdTurnOn: 'Turn on', hdConsentTitle: 'Turn on natural voices?',
       hdConsentBody: (n) => ['The sentences you play are sent to Google Cloud to be turned into speech. Our server passes them on and keeps nothing; Google’s Cloud privacy terms apply.',
         `${n} characters a day are free – about 20 minutes of English, or over an hour of Chinese. After that the phone’s voice reads until the next day.`,
         'It needs the internet. Offline, the phone’s voice reads as before.', 'You can turn it off at any time in Settings.'],
@@ -1012,7 +1017,7 @@
       hdQuota: '今天免费的自然语音额度已用完，接着用手机语音读；明天恢复。',
       hdFull: '今天所有人的自然语音总额度已满，接着用手机语音读；明天恢复。',
       hdOffline: '自然语音暂时连不上，先用手机语音读。',
-      hdVoiceShort: (v) => `${v}（自然语音）`, hdTurnOn: '开启', hdConsentTitle: '开启自然语音？',
+      hdVoiceShort: (v) => `${v}（自然语音）`, hdUseNow: '改用自然语音', hdTurnOn: '开启', hdConsentTitle: '开启自然语音？',
       hdConsentBody: (n) => ['你播放的句子会发送到 Google Cloud 合成语音。我们的服务器只负责转交，不保存任何内容；适用 Google Cloud 的隐私条款。',
         `每天免费 ${n} 字，大约是 20 分钟英文或 1 小时以上中文。用完后当天改用手机语音朗读。`,
         '需要联网。没有网络时，照旧用手机语音朗读。', '随时可以在设置里关闭。'],
@@ -1874,11 +1879,21 @@
     if (prefs.listenIn) set.add(prefs.listenIn.split('-')[0]);
     return [...set];
   }
+  // A language the phone has no voice for: natural voices cover most of them
+  // (Arabic and Hindi are often missing), so offer them right there.
   function warnIfNoVoice() {
-    const missing = languagesInUse().filter((l) => !voicesFor(l).length);
-    if (missing.length && voices.length) showBanner(noVoiceText(missing.map(langName).join(', ')));
+    const missing = languagesInUse().filter((l) => !voicesFor(l).length && !(prefs.hd && hdLocale(l)));
+    if (!missing.length || !voices.length) return;
+    const offer = !prefs.hd && missing.every((l) => hdLocale(l));
+    showBanner(noVoiceText(missing.map(langName).join(', ')), offer ? { label: t('hdUseNow'), run: () => { $('banner').hidden = true; toggleHd(true); } } : null);
   }
-  function showBanner(msg) { $('bannerMsg').textContent = msg; $('banner').hidden = false; }
+  function showBanner(msg, action) {
+    $('bannerMsg').textContent = msg;
+    const b = $('bannerAct');
+    b.hidden = !action;
+    if (action) { b.textContent = action.label; b.onclick = action.run; }
+    $('banner').hidden = false;
+  }
   $('bannerClose').onclick = () => { $('banner').hidden = true; };
 
   // ---------- natural voices (Google Chirp 3 HD, online, opt-in) ----------
