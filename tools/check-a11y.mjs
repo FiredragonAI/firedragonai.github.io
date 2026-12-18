@@ -17,7 +17,7 @@ const RUN = `
 `;
 
 let total = 0;
-for (const c of [{ name: 'en-dark', lang: 'en', theme: 'dark', dark: true }, { name: 'zh-light', lang: 'zh', theme: 'light', dark: false }]) {
+for (const c of [{ name: 'en-dark', lang: 'en', theme: 'dark', dark: true }, { name: 'zh-light', lang: 'zh', theme: 'light', dark: false }, { name: 'ar-light', lang: 'ar', theme: 'light', dark: false }]) {
   await withPage({ width: 360, height: 640, scale: 1, dark: c.dark }, async (page) => {
     await page.goto(BASE);
     await page.run(`localStorage.setItem('le-prefs', JSON.stringify({ uiLang: '${c.lang}', theme: '${c.theme}' })); localStorage.setItem('le-onboard', JSON.stringify({ intro: true, tips: true, whatsNew: true }));`);

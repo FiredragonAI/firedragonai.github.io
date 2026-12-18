@@ -85,7 +85,7 @@
   .ibtn[disabled] { opacity: .4; cursor: default; }
   .ibtn.txt { font-weight: 600; font-size: .9375rem; }
   .ibtn.txt .big { font-size: 1.125rem; }
-  .chip { display: inline-flex; align-items: center; gap: .375rem; min-height: 48px; padding: .25rem 1rem; border-radius: 24px; flex: none; max-width: 100%; text-align: left;
+  .chip { display: inline-flex; align-items: center; gap: .375rem; min-height: 48px; padding: .25rem 1rem; border-radius: 24px; flex: none; max-width: 100%; text-align: start;
           border: 1px solid var(--line); background: var(--panel); color: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums; }
   .chip .icon { width: 18px; height: 18px; }
   .chip[aria-pressed="true"], .chip:has(input:checked) { background: var(--fg); color: var(--bg); border-color: var(--fg); }
@@ -119,21 +119,21 @@
   .tab[aria-current="page"] { color: var(--fg); font-weight: 700; }
   .tab[aria-current="page"] .tab-ic { background: var(--accent-soft); color: var(--accent-ink); }
 
-  .mini { position: relative; display: flex; align-items: center; gap: .25rem; padding: .25rem .5rem .25rem .25rem;
+  .mini { position: relative; display: flex; align-items: center; gap: .25rem; padding-block: .25rem; padding-inline: .25rem .5rem;
           background: var(--panel-soft); border-top: 1px solid var(--line); }
   .mini-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: .75rem; min-height: 56px; padding: 0 .5rem;
-               background: none; border: 0; text-align: left; color: var(--fg); border-radius: .75rem; }
+               background: none; border: 0; text-align: start; color: var(--fg); border-radius: .75rem; }
   .mini-thumb { display: grid; place-items: center; width: 40px; height: 40px; border-radius: .625rem; background: var(--field); color: var(--muted); flex: none; }
   .mini-text { min-width: 0; display: grid; }
   .mini-text b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
   .mini-text span { color: var(--muted); font-size: .8125rem; }
-  .mini-bar { position: absolute; left: 0; top: -1px; height: 3px; width: 0; background: var(--accent); }
+  .mini-bar { position: absolute; inset-inline-start: 0; top: -1px; height: 3px; width: 0; background: var(--accent); }
 
   /* ---- home ---- */
   .ask { font-size: 1.25rem; margin: 1.25rem .25rem .75rem; }
   .sources { display: grid; gap: .625rem; }
   @media (min-width: 40rem) { .sources { grid-template-columns: 1fr 1fr; } }
-  .source { display: flex; align-items: center; gap: .875rem; width: 100%; min-height: 72px; padding: .75rem 1rem; text-align: left;
+  .source { display: flex; align-items: center; gap: .875rem; width: 100%; min-height: 72px; padding: .75rem 1rem; text-align: start;
             background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; color: var(--fg); }
   .source:hover { background: var(--panel-soft); }
   .source .ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: .75rem; background: var(--accent-soft); color: var(--accent-ink); flex: none; }
@@ -155,15 +155,15 @@
   .chips { display: flex; gap: .5rem; overflow-x: auto; padding: .125rem .125rem .5rem; margin: 0 -.125rem .5rem; }
   .lib-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .625rem; }
   .lib-item { display: flex; align-items: stretch; background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; }
-  .lib-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: .875rem; padding: .75rem 0 .75rem 1rem;
-              background: none; border: 0; text-align: left; color: var(--fg); }
+  .lib-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: .875rem; padding-block: .75rem; padding-inline: 1rem 0;
+              background: none; border: 0; text-align: start; color: var(--fg); }
   .lib-thumb { display: grid; place-items: center; width: 44px; height: 44px; border-radius: .625rem; background: var(--panel-soft); color: var(--muted); flex: none; }
   .lib-body { flex: 1; min-width: 0; display: grid; gap: .125rem; }
   .lib-title { font-weight: 600; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .lib-meta { color: var(--muted); font-size: .8125rem; }
   .lib-bar { display: block; height: 4px; background: var(--field); border-radius: 2px; overflow: hidden; margin-top: .375rem; }
   .lib-bar i { display: block; height: 100%; background: var(--accent); }
-  .lib-del { align-self: center; margin-right: .25rem; color: var(--muted); }
+  .lib-del { align-self: center; margin-inline-end: .25rem; color: var(--muted); }
   .empty-state { text-align: center; padding: 2rem 1rem; color: var(--muted); }
   .empty-state .icon { width: 48px; height: 48px; color: var(--line-strong); }
   .empty-state h2 { color: var(--fg); font-size: 1.25rem; margin: .75rem 0 .5rem; }
@@ -175,7 +175,7 @@
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; }
   .card > :not(:first-child) { border-top: 1px solid var(--line); }
   .row { display: flex; align-items: center; gap: .875rem; width: 100%; min-height: 56px; padding: .75rem 1rem;
-         background: none; border: 0; text-align: left; color: var(--fg); text-decoration: none; font-weight: 500; }
+         background: none; border: 0; text-align: start; color: var(--fg); text-decoration: none; font-weight: 500; }
   button.row:hover, a.row:hover { background: var(--panel-soft); }
   .row small { display: block; color: var(--muted); font-size: .8125rem; font-weight: 400; }
   .row .icon { color: var(--muted); }
@@ -192,7 +192,7 @@
   .inline { display: flex; gap: .5rem; align-items: center; }
   .hdbox .row { align-items: flex-start; }
   .hdbox .row input { margin-top: .125rem; }
-  .hdbox .badge { display: inline-block; margin-left: .375rem; padding: 0 .375rem; border-radius: .375rem; background: var(--accent-soft); color: var(--accent-ink); font-size: .75rem; font-weight: 700; vertical-align: .0625rem; }
+  .hdbox .badge { display: inline-block; margin-inline-start: .375rem; padding: 0 .375rem; border-radius: .375rem; background: var(--accent-soft); color: var(--accent-ink); font-size: .75rem; font-weight: 700; vertical-align: .0625rem; }
   .hdbox .field { border-top: 1px solid var(--line); }
   .hdbox.inset { margin-top: .75rem; border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; }
   .hdbox .left { color: var(--muted); font-size: .8125rem; margin: 0; }
@@ -206,13 +206,13 @@
   .rtitle { flex: 1; min-width: 0; padding: 0 .25rem; }
   .rtitle h1 { font-size: 1rem; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rtitle span { display: block; color: var(--muted); font-size: .8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .banner { display: flex; gap: .5rem; align-items: center; background: var(--accent-soft); color: var(--fg); padding: .375rem .25rem .375rem 1rem; font-size: .875rem; }
+  .banner { display: flex; gap: .5rem; align-items: center; background: var(--accent-soft); color: var(--fg); padding-block: .375rem; padding-inline: 1rem .25rem; font-size: .875rem; }
   .banner > .icon { color: var(--accent-ink); }
   .banner .msg { flex: 1; }
   .banner { flex-wrap: wrap; }
   .banner .msg { flex: 1 1 12rem; }
   .banner .ibtn { order: 2; }
-  .banner .btn { order: 3; margin: 0 0 .25rem 2rem; padding: .25rem .875rem; background: var(--panel); }
+  .banner .btn { order: 3; margin: 0; margin-block-end: .25rem; margin-inline-start: 2rem; padding: .25rem .875rem; background: var(--panel); }
   .editbar, .rangebar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .5rem 1rem; background: var(--panel-soft); border-bottom: 1px solid var(--line); }
   .rangebar span { flex: 1 1 10rem; font-size: .875rem; }
   .editbar .btn.on { background: var(--accent-soft); border-color: var(--accent); }
@@ -262,7 +262,8 @@
   .sheet .btnrow { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; margin-top: 1rem; }
   .presets { display: flex; flex-wrap: wrap; gap: .5rem; margin: .25rem 0 .5rem; }
   #noticeBody p, #noticeBody ul { margin: 0 0 .5rem; color: var(--muted); }
-  #noticeBody ul { padding-left: 1.25rem; }
+  #noticeBody ul { padding-inline-start: 1.25rem; }
+  [dir=rtl] .flip-rtl, [dir=rtl] use[href="#i-chev"], [dir=rtl] use[href="#i-back"] { transform: scaleX(-1); transform-origin: center; }
   #noticeBody li + li { margin-top: .375rem; }
   progress { width: 100%; height: .5rem; margin: .75rem 0; accent-color: var(--accent); }
   .qa details { border-top: 1px solid var(--line); }
@@ -323,7 +324,7 @@
 
   /* ---- toast ---- */
   .toast { position: fixed; left: 50%; bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 80;
-           display: flex; align-items: center; gap: .5rem; width: max-content; max-width: calc(100vw - 2rem); padding: .375rem .375rem .375rem 1rem;
+           display: flex; align-items: center; gap: .5rem; width: max-content; max-width: calc(100vw - 2rem); padding-block: .375rem; padding-inline: 1rem .375rem;
            border-radius: .75rem; background: var(--fg); color: var(--bg); box-shadow: 0 8px 24px var(--shadow); font-size: .9375rem; }
   .toast span { padding: .5rem 0; }
   .toast button { min-height: 48px; padding: 0 .75rem; border: 0; border-radius: .5rem; background: transparent; color: inherit; font-weight: 700; text-decoration: underline; }
@@ -481,7 +482,7 @@
           </div>
           <div class="field">
             <label for="uiLang" data-i18n="uiLang">App language</label>
-            <select id="uiLang"><option value="auto" data-i18n="langAuto">Automatic</option><option value="zh" lang="zh">中文</option><option value="en" lang="en">English</option></select>
+            <select id="uiLang"><option value="auto" data-i18n="langAuto">Automatic</option><option value="zh" lang="zh">中文</option><option value="en" lang="en">English</option><option value="ar" lang="ar" dir="rtl">العربية</option></select>
           </div>
         </div>
       </section>
@@ -562,7 +563,7 @@
 <section class="reader" id="reader" hidden aria-labelledby="readerTitle">
   <header class="rbar">
     <button class="ibtn" id="btnBack" type="button" data-i18n-aria="back"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
-    <div class="rtitle"><h1 id="readerTitle" tabindex="-1"></h1><span id="readerSub"></span></div>
+    <div class="rtitle"><h1 id="readerTitle" tabindex="-1" dir="auto"></h1><span id="readerSub"></span></div>
     <button class="ibtn txt" id="btnSmaller" type="button" data-i18n-aria="smaller"><span aria-hidden="true">A−</span></button>
     <button class="ibtn txt" id="btnLarger" type="button" data-i18n-aria="larger"><span aria-hidden="true" class="big">A+</span></button>
     <button class="ibtn" id="btnEdit" type="button" data-i18n-aria="editText" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></button>
@@ -583,7 +584,7 @@
   <div class="rangebar" id="rangeBar" hidden><span id="rangeText"></span><button class="btn" id="btnWhole" type="button" data-i18n="whole">Whole text</button></div>
   <div class="docwrap">
     <div class="doc" id="doc" role="list" data-i18n-aria="docLabel"></div>
-    <textarea class="editor" id="editor" hidden spellcheck="false" data-i18n-aria="editorLabel" data-i18n-ph="editorPh"></textarea>
+    <textarea class="editor" id="editor" dir="auto" hidden spellcheck="false" data-i18n-aria="editorLabel" data-i18n-ph="editorPh"></textarea>
     <button class="jump" id="btnJump" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span data-i18n="jumpCurrent">Back to the current sentence</span></button>
   </div>
   <div class="actbar" id="actBar" role="group" data-i18n-aria="actLabel" hidden>
@@ -598,11 +599,11 @@
     </div>
   </div>
   <footer class="player" id="player">
-    <div class="seekrow">
+    <div class="seekrow" dir="ltr">
       <input type="range" id="seek" min="1" max="1" value="1" step="1" data-i18n-aria="position">
       <span class="pos" id="posLabel" aria-hidden="true"></span>
     </div>
-    <div class="controls">
+    <div class="controls" dir="ltr">
       <button class="pill" id="btnSpeed" type="button"><span id="speedLabel" aria-hidden="true">1.0×</span></button>
       <button class="ibtn" id="btnPrev" type="button" data-i18n-aria="prev"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
       <button class="playbtn" id="btnPlay" type="button"></button>
@@ -678,7 +679,7 @@
   </fieldset>
   <div class="field bare">
     <label for="fbMsg" data-i18n="fbMsg">Your message</label>
-    <textarea class="input" id="fbMsg" rows="5" aria-describedby="fbErr"></textarea>
+    <textarea class="input" id="fbMsg" dir="auto" rows="5" aria-describedby="fbErr"></textarea>
     <p class="err" id="fbErr" aria-live="polite"></p>
   </div>
   <label class="checkrow" for="fbDevice"><input type="checkbox" id="fbDevice" checked><span data-i18n="fbDevice">Include app and device details</span></label>
@@ -901,10 +902,10 @@
         ['What can Listen read?', 'Text you type, paste or share from another app; TXT, Markdown, HTML, Word (.docx) and PDF files that contain text; photos and screenshots of printed text; web pages; and your own voice. Old Word files (.doc), EPUB books and scanned PDFs can’t be opened as files — photograph scanned pages instead.'],
         ['A language has no voice, or sounds wrong', 'Voices come from the phone’s speech engine. Google’s engine, on most Android phones, covers dozens of languages with no setup. If one is missing, open Android Settings, search for “Text-to-speech output” and add that language in the engine’s settings. In a computer browser, Google Chrome and Microsoft Edge come with online voices. To prefer another accent or voice, see Settings → Listening → Voices.'],
         ['Text in a photo isn’t recognised well', 'Use good light, hold the phone flat over the page, and fill the frame with the text. Set “Text language in photos” to the language on the page. Handwriting is usually not recognised. You can correct mistakes with ✎ Edit text.'],
-        ['Does it keep reading with the screen off?', 'No. Listen reads only while it is on screen: if you switch to another app or lock the phone, reading pauses, and ▶ continues from where it stopped. With “Keep the screen on while reading” (Settings) the phone won’t lock by itself in the middle of a text.'],
+        ['Does it keep reading with the screen off?', 'With natural voices, yes: reading goes on when the screen locks. With the phone’s own voices, no: if you switch to another app or lock the phone, reading pauses, and ▶ continues from where it stopped. With “Keep the screen on while reading” (Settings) the phone won’t lock by itself in the middle of a text.'],
         ['How do I hear everything in one language?', 'Open Language & voice in the player (or Settings → Listen in) and choose a language. Each sentence is translated by MyMemory, a free online service, and read in that language.'],
         ['Does it work offline?', 'Once opened, the app starts without the internet, and texts in your library can be read with your phone’s voices. Web pages, translation, and the first use of photo recognition or of PDF and Word files need a connection.'],
-        ['Where is my library kept, and what leaves my phone?', 'The library is kept only on this phone; uninstalling the app, clearing its storage, or Settings → Clear the library deletes it. Nothing you read leaves the phone except a web page’s address (sent to r.jina.ai), sentences you choose to hear translated (sent to MyMemory), and speech input (handled by your browser’s speech service).'],
+        ['Where is my library kept, and what leaves my phone?', 'The library is kept only on this phone; uninstalling the app, clearing its storage, or Settings → Clear the library deletes it. Nothing you read leaves the phone except a web page’s address (sent to r.jina.ai), sentences you choose to hear translated (sent to MyMemory), sentences played with natural voices (sent to Google Cloud), and speech input (handled by your browser’s speech service).'],
       ],
 
       fbTitle: 'Send feedback', fbType: 'What is it about?',
@@ -1060,10 +1061,10 @@
         ['Listen 能读什么？', '你输入、粘贴或从其他 App 分享过来的文字；带文字的 TXT、Markdown、HTML、Word（.docx）和 PDF 文件；印刷文字的照片和截图；网页；还有你自己说的话。旧版 Word（.doc）、EPUB 电子书和扫描版 PDF 不能作为文件打开——扫描的页面请拍照识别。'],
         ['某种语言没有声音，或者读得不对', '声音来自手机的语音引擎。大多数安卓手机上的 Google 语音引擎已经包含几十种语言，不用设置。如果缺某种语言，打开安卓「设置」，搜索「文字转语音输出」，在引擎设置里添加该语言。在电脑浏览器里，Google Chrome 和 Microsoft Edge 自带在线语音。想换口音或声音，见「设置 → 朗读 → 语音」。'],
         ['照片里的字识别得不好', '光线要充足，手机与纸面平行，让文字占满画面。把「图片里的文字语言」设成页面上的语言。手写字一般识别不了。识别错的字可以用 ✎ 编辑文字修改。'],
-        ['熄屏后还会继续读吗？', '不会。Listen 只能在屏幕上打开时朗读：切换到其他 App 或锁屏，朗读就会暂停，回来点 ▶ 从停下的地方继续。打开「朗读时屏幕保持常亮」（在设置里），手机就不会读到一半自己锁屏。'],
+        ['熄屏后还会继续读吗？', '用自然语音时会：锁屏后继续朗读。用手机自带语音时不会：切换到其他 App 或锁屏，朗读就会暂停，回来点 ▶ 从停下的地方继续。打开「朗读时屏幕保持常亮」（在设置里），手机就不会读到一半自己锁屏。'],
         ['怎样把所有内容换成一种语言听？', '在播放器里打开「语言与声音」（或「设置 → 用哪种语言听」）选一种语言。每句会由免费在线服务 MyMemory 翻译，再用那种语言朗读。'],
         ['没有网络能用吗？', '打开过一次之后，没有网络也能启动，书库里的文字可以用手机的声音朗读。网页、翻译，以及第一次使用图片识字或打开 PDF、Word 文件时需要联网。'],
-        ['书库存在哪里？哪些内容会离开手机？', '书库只保存在这台手机上；卸载 App、清除它的存储，或在「设置 → 清空书库」都会删除它。你读的内容不会离开手机，除了：网页的地址（发送给 r.jina.ai）、你选择翻译的句子（发送给 MyMemory）、语音输入（由浏览器的语音服务处理）。'],
+        ['书库存在哪里？哪些内容会离开手机？', '书库只保存在这台手机上；卸载 App、清除它的存储，或在「设置 → 清空书库」都会删除它。你读的内容不会离开手机，除了：网页的地址（发送给 r.jina.ai）、你选择翻译的句子（发送给 MyMemory）、用自然语音播放的句子（发送给 Google Cloud）、语音输入（由浏览器的语音服务处理）。'],
       ],
 
       fbTitle: '发送反馈', fbType: '关于什么？',
@@ -1075,6 +1076,166 @@
       fbPrivacy: 'App 自己不会发送任何东西。内容会被复制，由你自己发给 Listen 在 Google Play 页面上的开发者联系方式。想附上图片，请自己添加——只在你愿意时。',
       fbPlay: '复制并打开 Google Play', fbCopy: '复制内容', fbCopied: '已复制，粘贴到发给开发者的消息里即可。', fbEmpty: '请先写点内容。',
       fbSubject: (x) => `Listen Everything 反馈——${x}`,
+    },
+    ar: {
+      tabsLabel: 'القائمة الرئيسية', tabHome: 'الرئيسية', tabLibrary: 'المكتبة', tabSettings: 'الإعدادات',
+      homeAsk: 'ماذا تريد أن تسمع؟',
+      srcPaste: 'الصق واستمع', srcPasteD: 'يقرأ النص الذي نسخته',
+      srcType: 'اكتب نصًا أو الصقه', srcTypeD: 'اكتب أي شيء أو الصقه أو عدّله',
+      srcScan: 'المسح بالكاميرا', srcScanD: 'صوّر صفحة أو لافتة أو شاشة',
+      srcImage: 'اختر صورة', srcImageD: 'لقطات الشاشة والصور من المعرض',
+      srcFile: 'افتح ملفًا', srcFileD: 'TXT وMarkdown وHTML وWord (.docx) وPDF',
+      srcWeb: 'صفحة ويب', srcWebD: 'الصق رابطًا واستمع إلى المقال',
+      srcSpeak: 'تحدّث', srcSpeakD: 'قل ما تريد ثم استمع إليه — أو بلغة أخرى',
+      photoLang: 'لغة النص في الصور',
+      tryExample: 'جديد هنا؟', tryExampleBtn: 'استمع إلى مثال',
+      continueTitle: 'تابع الاستماع', continueBtn: 'متابعة',
+      homeNote: 'يقرأ بأصوات هاتفك أو بأصوات طبيعية عبر الإنترنت. ما تقرؤه يبقى على هذا الهاتف؛ لا تستخدم الإنترنت إلا صفحات الويب والترجمة والأصوات الطبيعية.',
+      whatsNewTitle: 'الجديد في هذا الإصدار',
+      whatsNewBody: 'أصوات طبيعية: فعّل أصوات Chirp 3 HD من Google واختر من بين 30 متحدثًا. 20,000 حرف يوميًا مجانًا.',
+      whatsNewTour: 'جرّب الأصوات الطبيعية', dismiss: 'إخفاء',
+
+      libTitle: 'المكتبة', filterAll: 'الكل', filterListening: 'قيد الاستماع', filterDone: 'مكتملة',
+      libEmpty: 'لا شيء هنا بعد', libEmptyBody: 'كل ما تستمع إليه يُحفظ هنا، على هذا الهاتف فقط، لتكمل من حيث توقفت.',
+      libStart: 'ابحث عن شيء تستمع إليه', libNone: 'لا شيء في هذه القائمة.',
+      libUnavailable: 'لا يمكن استخدام المكتبة هنا لأن هذا المتصفح يمنع التخزين. كل شيء آخر يعمل.',
+      libNote: 'محفوظة على هذا الهاتف فقط.', libSaveFail: 'تعذّر الحفظ في المكتبة — مساحة التخزين ممتلئة أو محظورة.',
+      deleteItem: (x) => `حذف «${x}»`, deleted: (x) => `تم حذف «${x}»`, undo: 'تراجع',
+      today: 'اليوم', yesterday: 'أمس',
+      kind: { text: 'نص', file: 'ملف', pdf: 'PDF', word: 'Word', photo: 'صورة', web: 'صفحة ويب', voice: 'صوت', shared: 'مشترك' },
+      minutes: (m) => (m < 1 ? 'أقل من دقيقة' : `≈ ${m} دقيقة`), doneLabel: 'مكتمل', newLabel: 'لم يبدأ',
+
+      setTitle: 'الإعدادات', grpListening: 'الاستماع', grpDisplay: 'النص والعرض', grpInput: 'الصور والإدخال الصوتي',
+      grpHelp: 'المساعدة والملاحظات', grpData: 'الخصوصية والبيانات',
+      listenIn: 'الاستماع بلغة', original: 'اللغة الأصلية — بلا ترجمة',
+      listenHintOrig: 'تُقرأ كل جملة باللغة التي كُتبت بها.',
+      listenHintTr: (l) => `تُترجم كل جملة إلى ${l} وتُقرأ بها. تتم الترجمة عبر MyMemory، وهي خدمة مجانية على الإنترنت، لذلك تُرسل الجمل إليها.`,
+      voiceFor: (l) => `صوت ${l}`, auto: 'تلقائي (الأنسب)', preview: (l) => `تشغيل عيّنة من صوت ${l}`,
+      noVoice: (l) => `لا يوجد في هذا الهاتف صوت لـ${l}. أضِف صوتًا من إعدادات Android ← إخراج تحويل النص إلى كلام، ثم أعد فتح التطبيق.`,
+      noVoiceWeb: (l) => `لا يوجد في هذا المتصفح صوت لـ${l}. يأتي Google Chrome وMicrosoft Edge بأصوات عبر الإنترنت لكثير من اللغات، ويمكنك أيضًا إضافة صوت من إعدادات الكلام في حاسوبك.`,
+      voicesMore: 'أصوات الهاتف (اختياري)', voicesMoreD: 'تُختار تلقائيًا لكل لغة ولمنطقتك. اختر صوتًا فقط إن كنت تفضّل لهجة أو صوتًا آخر.',
+      defaultSpeed: 'سرعة القراءة', keepAwake: 'إبقاء الشاشة مضاءة أثناء القراءة', keepAwakeD: 'حتى لا يُقفل الهاتف في منتصف النص.',
+      textSize: 'حجم النص', sizePreview: 'نصٌّ للتجربة · The quick brown fox', theme: 'المظهر',
+      themeSystem: 'مثل الهاتف', themeDark: 'داكن', themeLight: 'فاتح', uiLang: 'لغة التطبيق', langAuto: 'تلقائي',
+      ocrLang: 'لغة النص في الصور', speakLang: 'اللغة التي أتحدث بها', speakAuto: 'تلقائي (لغة هذا الهاتف)',
+      help: 'المساعدة', helpD: 'الصيغ والأصوات ونصائح الصور', feedback: 'إرسال ملاحظات', feedbackD: 'أبلغ عن مشكلة أو اقترح فكرة',
+      replayIntro: 'عرض المقدمة مرة أخرى', replayTips: 'عرض تلميحات الأزرار مرة أخرى', shareApp: 'مشاركة Listen Everything',
+      shareText: 'يقرأ Listen Everything النصوص والملفات والصور وصفحات الويب بصوت عالٍ.',
+      privacy: 'سياسة الخصوصية', privacyD: 'ما يبقى على هاتفك وما لا يبقى',
+      clearLib: 'مسح المكتبة', clearLibD: 'يحذف كل النصوص المحفوظة من هذا الهاتف',
+      clearT: 'مسح المكتبة؟', clearB: 'ستُحذف كل النصوص المحفوظة ومواضع القراءة فيها من هذا الهاتف. لا يمكن التراجع عن ذلك.',
+      clearBtn: 'حذف الكل', cleared: 'تم مسح المكتبة', version: (v) => `Listen Everything ${v}`,
+
+      back: 'رجوع', smaller: 'تصغير النص', larger: 'تكبير النص', editText: 'تعديل النص', editing: 'تعديل',
+      editorLabel: 'النص المراد قراءته', editorPh: 'اكتب النص أو الصقه هنا…', paste: 'لصق', clear: 'مسح', readAloud: 'اقرأ بصوت عالٍ',
+      newText: 'نص جديد', typeFirst: 'اكتب نصًا أو الصقه أولًا.', docLabel: 'النص',
+      sentencesFrom: (n, src) => `${n} جملة · ${src}`,
+      rangeOf: (a, b, n) => `قراءة الجمل ${a}–${b} من ${n}`, whole: 'النص كاملًا',
+      actLabel: 'إجراءات الجملة', readFromHere: 'اقرأ من هنا', startHere: 'ابدأ من هنا', endHere: 'انتهِ هنا',
+      copy: 'نسخ الجملة', copied: 'تم النسخ', close: 'إغلاق',
+      play: 'اقرأ بصوت عالٍ', pause: 'إيقاف مؤقت', resume: 'متابعة', prev: 'الجملة السابقة', next: 'الجملة التالية', stop: 'إيقاف',
+      position: 'الموضع', posText: (i, n) => `الجملة ${i} من ${n}`, posShort: (i, n) => `${i} / ${n}`,
+      left: (m) => (m < 1 ? 'بقي أقل من دقيقة' : `بقي ≈ ${m} دقيقة`),
+      speed: 'السرعة', rateText: (r) => `${r} مرة`, speedBtn: (r) => `السرعة ${r}. تغيير السرعة`,
+      speedHint: 'يُطبَّق التغيير فورًا.', fineTune: 'ضبط دقيق',
+      voiceBtn: 'اللغة', voiceSheet: 'اللغة',
+      nowVoice: (l, v) => `${l} · ${v}`, defaultVoice: 'الصوت الافتراضي', jumpCurrent: 'العودة إلى الجملة الحالية',
+      miniClose: 'إغلاق المشغّل', playing: 'قيد التشغيل', paused: 'متوقف مؤقتًا', idle: 'جاهز',
+      finishedMsg: 'انتهى.', stopped: 'توقف. سيبدأ «اقرأ بصوت عالٍ» من البداية.',
+      resumedAt: (i) => `المتابعة من الجملة ${i}`, tapToStart: 'اضغط ▶ لبدء القراءة.',
+      interrupted: 'أوقف الهاتف القراءة مؤقتًا. اضغط ▶ للمتابعة.', interruptedAway: 'توقفت القراءة عندما غادر Listen الشاشة — بأصوات الهاتف لا يقرأ إلا وهو مفتوح. اضغط ▶ للمتابعة.',
+      noSynth: 'هذا المتصفح لا يستطيع القراءة بصوت عالٍ.', voiceErr: (e) => `أبلغ الصوت عن خطأ (${e})؛ سننتقل إلى الجملة التالية.`,
+      quota: 'نفد الحد اليومي للمترجم المجاني؛ سنقرأ النص الأصلي الآن.',
+      trFail: 'الترجمة غير متاحة الآن؛ سنقرأ النص الأصلي.',
+
+      fileTitle: 'فتح الملف', opening: (f) => `جارٍ فتح ${f}…`, pdfPage: (p, n) => `قراءة الصفحة ${p} من ${n}…`,
+      noTextT: 'لم يُعثر على نص', noText: (f) => `لا يحتوي ${f} على نص يمكن قراءته.`,
+      scannedT: 'ملف PDF هذا ممسوح ضوئيًا',
+      scannedB: 'يحتوي على صور للصفحات وليس نصًا. صوّر الصفحات أو التقط لقطات شاشة لها، ثم استخدم «المسح بالكاميرا» أو «اختر صورة».',
+      partScanned: (n) => `${n} صفحة بلا نص (صور ممسوحة) وتم تخطيها.`,
+      lockedT: 'ملف PDF هذا محمي بكلمة مرور', lockedB: 'افتحه في تطبيق آخر واحفظ نسخة بلا كلمة مرور، ثم حاول مجددًا.',
+      unsupportedT: 'لا يمكن فتح هذا النوع من الملفات',
+      unsupportedB: (x) => `ملفات ${x} غير مدعومة. يفتح Listen ملفات TXT وMarkdown وHTML وWord (.docx) وPDF التي تحتوي على نص.`,
+      docB: 'لا يمكن قراءة ملفات Word القديمة (.doc). افتح الملف في Word أو مستندات Google واحفظه بصيغة .docx أو PDF.',
+      needsNetT: 'يحتاج إلى الإنترنت مرة واحدة', needsNet: 'يُنزَّل قارئ هذا النوع من الملفات عند أول استخدام. اتصل بالإنترنت وحاول مجددًا.',
+      fileFailT: 'تعذّر فتح الملف', fileFail: (m) => `التفاصيل: ${m}`, bigFile: 'هذا ملف كبير، لذا قد يستغرق بعض الوقت.',
+
+      ocrTitle: 'التعرّف على النص', ocrCore: 'تنزيل أداة التعرّف على النص (أول مرة فقط)…',
+      ocrLangData: 'تنزيل بيانات اللغة (أول مرة فقط)…', ocrInit: 'جارٍ التجهيز…',
+      ocrRead: (i, n) => (n > 1 ? `قراءة الصورة ${i} من ${n}…` : 'قراءة الصورة…'),
+      ocrNoTextT: 'لم يُعثر على نص في الصورة',
+      ocrTips: (l) => ['استخدم إضاءة جيدة وأمسك الهاتف موازيًا للصفحة.', 'املأ الإطار بالنص واحرص على وضوحه.', `اختر لغة النص — الآن: ${l}.`, 'الكتابة اليدوية لا يُتعرَّف عليها عادةً.'],
+      tryAgain: 'جرّب صورة أخرى', changeLang: 'تغيير اللغة',
+      ocrLow: (c) => `لم يكن التعرّف واثقًا (نسبة الثقة ${c}%)، لذا قد تكون بعض الكلمات خاطئة. اضغط ✎ لتصحيحها.`,
+      ocrFailT: 'تعذّر بدء التعرّف على النص', ocrFail: 'يُنزّل محرّكه عند أول استخدام. اتصل بالإنترنت وحاول مجددًا.',
+      photo: 'صورة', photos: (n) => `${n} صور`, cancel: 'إلغاء', ok: 'حسنًا',
+      hdTitle: 'أصوات طبيعية (عبر الإنترنت)', hdDesc: (n) => `أصوات Chirp 3 HD من Google، قريبة من صوت إنسان حقيقي. ${n} حرف يوميًا مجانًا.`,
+      hdSpeaker: 'المتحدث', hdTry: 'استمع إلى هذا المتحدث', hdFemale: 'أصوات نسائية', hdMale: 'أصوات رجالية',
+      hdChars: { firm: 'حازم', breezy: 'منعش', soft: 'ناعم', bright: 'مشرق', easy: 'مرِح', smooth: 'سلس', clear: 'واضح', mature: 'ناضج',
+                 upbeat: 'متفائل', youthful: 'شبابي', forward: 'مباشر', warm: 'دافئ', gentle: 'لطيف', informative: 'إخباري', friendly: 'ودود',
+                 gravelly: 'أجش', breathy: 'هامس', excitable: 'متحمّس', lively: 'حيوي', knowledgeable: 'متمكّن', even: 'متّزن', casual: 'عفوي' },
+      hdLeft: (n, d) => `المتبقي اليوم: ${n} من ${d} حرف.`, hdLeftNone: 'نفدت أحرف الأصوات الطبيعية لهذا اليوم. تعود غدًا.',
+      hdQuota: 'نفدت الأحرف المجانية للأصوات الطبيعية لهذا اليوم، لذا يتابع صوت الهاتف القراءة. تعود غدًا.',
+      hdFull: 'بلغت الأصوات الطبيعية حدّ اليوم لجميع المستخدمين، لذا يتابع صوت الهاتف القراءة. تعود غدًا.',
+      hdOffline: 'لا يمكن الوصول إلى الصوت الطبيعي الآن، لذا يقرأ صوت الهاتف بدلًا منه.',
+      hdVoiceShort: (v) => `${v} (صوت طبيعي)`, hdUseNow: 'استخدام الأصوات الطبيعية', hdTurnOn: 'تفعيل', hdConsentTitle: 'تفعيل الأصوات الطبيعية؟',
+      hdConsentBody: (n) => ['تُرسل الجمل التي تشغّلها إلى Google Cloud لتحويلها إلى كلام. يمرّرها خادمنا ولا يحتفظ بشيء؛ وتسري شروط الخصوصية الخاصة بـGoogle Cloud.',
+        `${n} حرف يوميًا مجانًا — نحو 20 دقيقة من الإنجليزية. بعد ذلك يقرأ صوت الهاتف حتى اليوم التالي.`,
+        'تحتاج إلى الإنترنت. دون اتصال، يقرأ صوت الهاتف كما كان.', 'يمكنك إيقافها في أي وقت من الإعدادات.'],
+
+      webTitle: 'قراءة صفحة ويب', webLabel: 'عنوان الويب', webPh: 'https://…',
+      webHint: 'تُجلب الصفحة عبر r.jina.ai، وهي خدمة قراءة، لأن التطبيق الذي يعمل داخل متصفح لا يستطيع قراءة المواقع الأخرى مباشرة. يُرسل العنوان فقط.',
+      webGo: 'اقرأ بصوت عالٍ', webFetch: 'جارٍ جلب الصفحة…', webFailT: 'تعذّر جلب هذه الصفحة',
+      webFail: 'بعض المواقع تمنع القرّاء. انسخ النص من الصفحة واستخدم «الصق واستمع» بدلًا من ذلك.', webBad: 'لا يبدو هذا عنوان ويب.',
+
+      pasteEmpty: 'لا يوجد ما يُلصق. انسخ نصًا أولًا.', pasteDenied: 'تم منع اللصق. اضغط مطولًا داخل المربع واختر «لصق».',
+      clipboard: 'نص ملصوق', typed: 'نص مكتوب', shared: 'نص مشترك', sample: 'مثال', spoken: 'صوتك',
+      speak: 'تحدّث', speakStop: 'إيقاف', listening: 'أستمع… تحدّث ثم اضغط «إيقاف».', speakDone: (n) => `${n} جملة من صوتك.`,
+      noSpeech: 'لا يدعم هذا المتصفح الإدخال الصوتي. يدعمه Chrome وEdge وSafari.', micDenied: 'تم رفض الوصول إلى الميكروفون. اسمح به من إعدادات الموقع.',
+      speechErr: (e) => `توقف الإدخال الصوتي (${e}).`,
+
+      introSkip: 'تخطٍّ', introNext: 'التالي', introT1: 'استمع إلى أي شيء',
+      introB1: 'النصوص المكتوبة والمستندات وصور الصفحات وصفحات الويب — تُقرأ بصوت عالٍ بلغات كثيرة، بأصوات هاتفك نفسه.',
+      chipText: 'نص', chipDocs: 'PDF وWord', chipPhotos: 'صور', chipWeb: 'صفحات ويب', chipVoice: 'صوتك',
+      introT2: 'تابع القراءة على طريقتك',
+      feats: [
+        ['see', 'اعرف أين أنت', 'تُضاء الجملة التي تُقرأ. اضغط أي جملة للانتقال إليها.'],
+        ['gauge', 'سرعتك أنت', 'أبطأ أو أسرع في أي لحظة — ويُطبَّق التغيير فورًا.'],
+        ['globe', 'لغات كثيرة', 'كل جملة بلغتها، أو كل شيء مترجمًا إلى اللغة التي تختارها.'],
+        ['library', 'أكمل من حيث توقفت', 'تحفظ مكتبتك ما تستمع إليه، على هذا الهاتف فقط.'],
+      ],
+      introTry: 'استمع إلى مثال', introStart: 'ابدأ دون المثال', introLegal: 'بلا حساب. بلا إعلانات. بلا تتبّع.', introPrivacy: 'سياسة الخصوصية',
+      tipNext: 'التالي', tipDone: 'فهمت', tipSkip: 'تخطي التلميحات', tipStep: (i, n) => `${i} من ${n}`,
+      tips: [
+        { t: 'إيقاف مؤقت ومتابعة', b: 'اضغط للإيقاف المؤقت. اضغط مرة أخرى للمتابعة من حيث توقفت.' },
+        { t: 'السرعة', b: 'أبطأ أو أسرع — يُطبَّق التغيير فورًا.' },
+        { t: 'اللغة', b: 'تُقرأ كل جملة بلغتها. لسماع كل شيء بلغة واحدة، اخترها من هنا.' },
+        { t: 'اضغط على جملة', b: 'اقرأ من أي جملة، أو اختر أين تبدأ القراءة وأين تنتهي.' },
+        { t: 'العودة إلى الرئيسية', b: 'ابدأ شيئًا جديدًا من الرئيسية. كل ما تفتحه يُحفظ في مكتبتك.' },
+      ],
+      sampleTitle: 'مرحبًا بك في Listen Everything',
+      sampleText: 'أهلًا وسهلًا بك. تُضاء الجملة التي تُقرأ، لتتابع معها.\n\nاضغط أي جملة لتبدأ القراءة منها. غيّر السرعة متى شئت، ويُطبَّق التغيير فورًا.\n\nAnd if a text mixes languages, each sentence is read in its own voice.',
+
+      helpTitle: 'المساعدة',
+      helpQA: [
+        ['ماذا يستطيع Listen أن يقرأ؟', 'النص الذي تكتبه أو تلصقه أو تشاركه من تطبيق آخر؛ ملفات TXT وMarkdown وHTML وWord (.docx) وPDF التي تحتوي على نص؛ صور ولقطات شاشة لنص مطبوع؛ صفحات الويب؛ وصوتك أنت. لا يمكن فتح ملفات Word القديمة (.doc) وكتب EPUB وملفات PDF الممسوحة ضوئيًا كملفات — صوّر الصفحات الممسوحة بدلًا من ذلك.'],
+        ['لغة بلا صوت، أو الصوت غير صحيح', 'فعّل «أصوات طبيعية» في الإعدادات: تغطي العربية وعشرات اللغات الأخرى دون أي إعداد. أما أصوات الهاتف فتأتي من محرّك الكلام في الهاتف؛ إن نقصت لغة فافتح إعدادات Android وابحث عن «إخراج تحويل النص إلى كلام» وأضف تلك اللغة من إعدادات المحرّك. لتفضيل لهجة أو صوت آخر، راجع الإعدادات ← الاستماع.'],
+        ['النص في الصورة لا يُتعرَّف عليه جيدًا', 'استخدم إضاءة جيدة، وأمسك الهاتف موازيًا للصفحة، واملأ الإطار بالنص. اضبط «لغة النص في الصور» على لغة الصفحة. الكتابة اليدوية لا يُتعرَّف عليها عادةً. يمكنك تصحيح الأخطاء بـ ✎ تعديل النص.'],
+        ['هل يتابع القراءة والشاشة مطفأة؟', 'مع الأصوات الطبيعية: نعم، تستمر القراءة عند قفل الشاشة. مع أصوات الهاتف: لا — تتوقف القراءة عند الانتقال إلى تطبيق آخر أو قفل الهاتف، ويتابع ▶ من حيث توقفت. ومع «إبقاء الشاشة مضاءة أثناء القراءة» (في الإعدادات) لن يُقفل الهاتف من تلقاء نفسه في منتصف النص.'],
+        ['كيف أسمع كل شيء بلغة واحدة؟', 'افتح «اللغة» في المشغّل (أو الإعدادات ← الاستماع بلغة) واختر لغة. تُترجم كل جملة عبر MyMemory، وهي خدمة مجانية على الإنترنت، وتُقرأ بتلك اللغة.'],
+        ['هل يعمل دون اتصال؟', 'بعد فتحه مرة، يبدأ التطبيق دون إنترنت، ويمكن قراءة النصوص في مكتبتك بأصوات هاتفك. تحتاج صفحات الويب والترجمة والأصوات الطبيعية، وأول استخدام للتعرّف على الصور أو لملفات PDF وWord، إلى اتصال.'],
+        ['أين تُحفظ مكتبتي، وما الذي يغادر هاتفي؟', 'تُحفظ المكتبة على هذا الهاتف فقط؛ وتُحذف بإلغاء تثبيت التطبيق أو مسح بياناته أو من الإعدادات ← مسح المكتبة. لا يغادر الهاتف شيء مما تقرؤه إلا عنوان صفحة الويب (يُرسل إلى r.jina.ai)، والجمل التي تختار سماعها مترجمة (تُرسل إلى MyMemory)، والجمل التي تُشغَّل بالأصوات الطبيعية (تُرسل إلى Google Cloud)، والإدخال الصوتي (تعالجه خدمة الكلام في متصفحك).'],
+      ],
+
+      fbTitle: 'إرسال ملاحظات', fbType: 'عمَّ تدور؟',
+      fbTypes: { bug: 'شيء لا يعمل', idea: 'فكرة أو طلب', voice: 'الصوت أو القراءة', ocr: 'النص من الصور', other: 'شيء آخر' },
+      fbMsg: 'رسالتك',
+      fbPh: { bug: 'ماذا فعلت، وماذا حدث، وماذا كنت تتوقع؟', idea: 'ما الذي يجعل Listen أكثر فائدة لك؟', voice: 'أي لغة أو صوت، وما الذي بدا خاطئًا؟', ocr: 'أي نوع من النص (مطبوع، شاشة، خط يد)، وبأي لغة؟', other: 'أخبرنا بأي شيء.' },
+      fbDevice: 'إرفاق معلومات التطبيق والجهاز', fbSentence: 'إرفاق الجملة التي تُقرأ', fbSentenceD: 'غير مفعّل ما لم تفعّله — فقد تكون خاصة.',
+      fbPreview: 'ما سيُرسل', fbDeviceHead: 'التطبيق والجهاز', fbSentenceLabel: 'الجملة التي تُقرأ',
+      fbPrivacy: 'لا يرسل التطبيق شيئًا بنفسه. تُنسخ الرسالة، وترسلها أنت إلى جهة اتصال المطوّر في صفحة Listen على Google Play. لإظهار صورة، أرفقها هناك بنفسك — فقط إن أردت.',
+      fbPlay: 'نسخ وفتح Google Play', fbCopy: 'نسخ الرسالة', fbCopied: 'تم النسخ — الصقها في رسالة إلى المطوّر.', fbEmpty: 'اكتب رسالة أولًا.',
+      fbSubject: (x) => `ملاحظات Listen Everything — ${x}`,
     },
   };
   const LANG_NAMES = { en: 'English', zh: '中文', 'zh-CN': '简体中文', 'zh-TW': '繁體中文', ja: '日本語', ko: '한국어', es: 'Español', hi: 'हिन्दी', ru: 'Русский', ar: 'العربية', bn: 'বাংলা', pt: 'Português', fr: 'Français', de: 'Deutsch', th: 'ไทย', vi: 'Tiếng Việt', it: 'Italiano',
@@ -1300,9 +1461,12 @@
                                    hd: false, hdConsent: false, hdVoice: 'Kore' });
   const onboard = load('le-onboard', { intro: false, tips: false, whatsNew: false });
   function saveOnboard() { try { localStorage.setItem('le-onboard', JSON.stringify(onboard)); } catch {} }
-  const pickUi = () => STR[prefs.uiLang === 'auto' ? (sysLang.toLowerCase().startsWith('zh') ? 'zh' : 'en') : prefs.uiLang] || STR.en;
+  const autoUi = () => { const l = sysLang.toLowerCase(); return l.startsWith('zh') ? 'zh' : l.startsWith('ar') ? 'ar' : 'en'; };
+  const pickUi = () => STR[prefs.uiLang === 'auto' ? autoUi() : prefs.uiLang] || STR.en;
   let ui = pickUi();
   const isZh = () => ui === STR.zh;
+  const uiCode = () => (ui === STR.zh ? 'zh' : ui === STR.ar ? 'ar' : 'en');
+  const uiLocale = () => ({ zh: 'zh-CN', ar: 'ar' })[uiCode()] || 'en';
   function t(key, ...a) { const v = ui[key] !== undefined ? ui[key] : STR.en[key]; return typeof v === 'function' ? v(...a) : v; }
 
   let sentences = [];            // { text, lang, tr, sec }
@@ -1575,6 +1739,7 @@
     row.setAttribute('role', 'listitem');
     row.dataset.i = i;
     row.lang = s.lang;
+    row.dir = 'auto';
     const bar = document.createElement('span');
     bar.className = 'bar';
     bar.setAttribute('aria-hidden', 'true');
@@ -2772,7 +2937,7 @@
     if (missing.length) { w.innerHTML = ic('alert') + '<span></span>'; w.lastChild.textContent = noVoiceText(missing.map(langName).join(', ')); }
   }
   // ---------- natural voices: settings (in Settings and in the reader's language sheet) ----------
-  const fmtNum = (n) => Number(n).toLocaleString(isZh() ? 'zh-CN' : 'en');
+  const fmtNum = (n) => Number(n).toLocaleString(uiLocale(), { numberingSystem: 'latn' });
   function renderHd() {
     const chars = t('hdChars'), focused = document.activeElement && document.activeElement.id;
     for (const [id, sfx] of [['setHd', ''], ['sheetHd', '2']]) {
@@ -2867,7 +3032,7 @@
     const diff = Math.round((day(now) - day(d)) / 86400000);
     if (diff === 0) return t('today');
     if (diff === 1) return t('yesterday');
-    return d.toLocaleDateString(isZh() ? 'zh-CN' : 'en', { month: 'short', day: 'numeric', year: d.getFullYear() === now.getFullYear() ? undefined : 'numeric' });
+    return d.toLocaleDateString(uiLocale(), { numberingSystem: 'latn', month: 'short', day: 'numeric', year: d.getFullYear() === now.getFullYear() ? undefined : 'numeric' });
   }
   function docMeta(d) {
     const pct = d.done ? 100 : d.count ? Math.round(((d.position || 0) / d.count) * 100) : 0;
@@ -2894,7 +3059,7 @@
     const li = document.createElement('li');
     li.className = 'lib-item';
     const m = docMeta(d);
-    li.innerHTML = `<button class="lib-open" type="button"><span class="lib-thumb">${ic(KIND_ICON[d.kind] || 'file')}</span><span class="lib-body"><span class="lib-title"></span><span class="lib-meta"></span><span class="lib-bar" aria-hidden="true"><i style="width:${m.pct}%"></i></span></span></button><button class="ibtn lib-del" type="button">${ic('trash')}</button>`;
+    li.innerHTML = `<button class="lib-open" type="button"><span class="lib-thumb">${ic(KIND_ICON[d.kind] || 'file')}</span><span class="lib-body"><span class="lib-title" dir="auto"></span><span class="lib-meta"></span><span class="lib-bar" aria-hidden="true"><i style="width:${m.pct}%"></i></span></span></button><button class="ibtn lib-del" type="button">${ic('trash')}</button>`;
     li.querySelector('.lib-title').textContent = d.title;
     li.querySelector('.lib-meta').textContent = m.text;
     const open = li.querySelector('.lib-open');
@@ -2994,7 +3159,7 @@
       `App: Listen Everything ${APP_VERSION} (${launchedFromApp ? 'Android app' : 'browser'})`,
       `System: ${os}${uaHints.model ? ' · ' + uaHints.model : ''}`,
       `Browser: ${chrome ? 'Chrome ' + chrome : ua.slice(0, 120)}`,
-      `Settings: ${isZh() ? 'zh' : 'en'} · speed ${prefs.rate} · listen in ${prefs.listenIn || 'original'} · photo language ${prefs.ocrLang} · text size ${prefs.size}`,
+      `Settings: ${uiCode()} · speed ${prefs.rate} · listen in ${prefs.listenIn || 'original'} · photo language ${prefs.ocrLang} · text size ${prefs.size}`,
       `Voices: ${voices.length}${langs.length ? ' (' + langs.slice(0, 16).join(', ') + ')' : ''}`,
       `Screen: ${screen.width}×${screen.height}`,
     ];
@@ -3150,7 +3315,8 @@
 
   // ---------- strings into the page ----------
   function applyStrings() {
-    document.documentElement.lang = isZh() ? 'zh' : 'en';
+    document.documentElement.lang = uiCode();
+    document.documentElement.dir = uiCode() === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-i18n]').forEach((el) => { const v = t(el.dataset.i18n); if (typeof v === 'string') el.textContent = v; });
     document.querySelectorAll('[data-i18n-aria]').forEach((el) => { const v = t(el.dataset.i18nAria); if (typeof v === 'string') el.setAttribute('aria-label', v); });
     document.querySelectorAll('[data-i18n-ph]').forEach((el) => { const v = t(el.dataset.i18nPh); if (typeof v === 'string') el.placeholder = v; });

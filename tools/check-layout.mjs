@@ -35,6 +35,8 @@ const CONFIGS = [
   { name: 'zh-light', dark: false, lang: 'zh', theme: 'light', zoom: 1 },
   { name: 'en-dark-200pct', dark: true, lang: 'en', theme: 'dark', zoom: 2 },
   { name: 'zh-light-320px', dark: false, lang: 'zh', theme: 'light', zoom: 1, width: 320 },
+  { name: 'ar-light', dark: false, lang: 'ar', theme: 'light', zoom: 1 },
+  { name: 'ar-dark-320px', dark: true, lang: 'ar', theme: 'dark', zoom: 1, width: 320 },
 ];
 
 let problems = 0;
