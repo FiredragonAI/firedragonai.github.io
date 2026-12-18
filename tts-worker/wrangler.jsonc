@@ -4,8 +4,10 @@
   "name": "listen-tts",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
-  "workers_dev": true,
+  // Served only at its own domain (no *.workers.dev address, which carries the account name).
+  "workers_dev": false,
   "preview_urls": false,
+  "routes": [{ "pattern": "tts.aihustletracker.org", "custom_domain": true }],
   "vars": {
     "ALLOWED_ORIGINS": "https://firedragonai.github.io,http://localhost:8771",
     // Characters per day (UTC). GLOBAL_DAILY x 30 stays inside Google's 1M/month free tier.
