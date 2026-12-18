@@ -10,3 +10,4 @@ android/*
 # Play Store upload assets (regenerate with tools/, screenshots retaken from the live site)
 store/
 node_modules/
+.wrangler/

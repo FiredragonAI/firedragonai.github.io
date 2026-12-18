@@ -102,9 +102,12 @@
   .center { text-align: center; }
 
   /* ---- app shell: views, mini player, tab bar ---- */
-  .app { display: flex; flex-direction: column; height: 100%; }
+  /* Phones that draw the page edge to edge (Android 15+, notches, landscape)
+     report the bars and cut-outs as safe-area insets; every screen keeps its
+     controls inside them, and keeps a little room at the very top. */
+  .app { display: flex; flex-direction: column; height: 100%; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); }
   .views { flex: 1; min-height: 0; overflow-y: auto; }
-  .view { max-width: 46rem; margin: 0 auto; padding: 1rem 1rem 1.5rem; }
+  .view { max-width: 46rem; margin: 0 auto; padding: 1.25rem 1rem 1.5rem; }
   .vhead { display: flex; align-items: center; gap: .75rem; margin: .25rem 0 1rem; }
   .vhead h1 { font-size: 1.75rem; margin: 0; overflow-wrap: anywhere; }
   .brand { display: grid; place-items: center; width: 44px; height: 44px; border-radius: .875rem; background: var(--accent); color: var(--on-accent); flex: none; }
@@ -146,6 +149,7 @@
   .continue #contMeta { display: block; color: var(--soft-muted); font-size: .8125rem; }
   .whatsnew .icon { color: var(--accent-ink); align-self: flex-start; }
   .whatsnew .btnrow { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+  .whatsnew .btn.ghost { color: var(--accent-ink); }
 
   /* ---- library ---- */
   .chips { display: flex; gap: .5rem; overflow-x: auto; padding: .125rem .125rem .5rem; margin: 0 -.125rem .5rem; }
@@ -186,11 +190,19 @@
   .fbtypes .chip .icon { display: none; }
   .fbtypes .chip:has(input:checked) .icon { display: inline; }
   .inline { display: flex; gap: .5rem; align-items: center; }
+  .hdbox .row { align-items: flex-start; }
+  .hdbox .row input { margin-top: .125rem; }
+  .hdbox .badge { display: inline-block; margin-left: .375rem; padding: 0 .375rem; border-radius: .375rem; background: var(--accent-soft); color: var(--accent-ink); font-size: .75rem; font-weight: 700; vertical-align: .0625rem; }
+  .hdbox .field { border-top: 1px solid var(--line); }
+  .hdbox.inset { margin-top: .75rem; border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; }
+  .hdbox .left { color: var(--muted); font-size: .8125rem; margin: 0; }
   .sizepreview { margin: 0; font-family: var(--reading); font-size: var(--reading-size); line-height: 1.5; overflow-wrap: anywhere; }
 
   /* ---- reader ---- */
-  .reader { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; background: var(--bg); }
-  .rbar { display: flex; align-items: center; gap: 2px; padding: .25rem; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .reader { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; background: var(--bg);
+            padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); }
+  .rbar { display: flex; align-items: center; gap: 2px; min-height: 60px; padding: calc(.375rem + env(safe-area-inset-top, 0px)) .25rem .375rem;
+          background: var(--panel); border-bottom: 1px solid var(--line); }
   .rtitle { flex: 1; min-width: 0; padding: 0 .25rem; }
   .rtitle h1 { font-size: 1rem; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rtitle span { display: block; color: var(--muted); font-size: .8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -238,7 +250,7 @@
 
   /* ---- sheets ---- */
   .scrim { position: fixed; inset: 0; z-index: 30; background: var(--scrim); }
-  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; max-height: 90%; overflow-y: auto; background: var(--panel);
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; max-height: calc(92% - env(safe-area-inset-top, 0px)); overflow-y: auto; background: var(--panel);
            border-radius: 1.25rem 1.25rem 0 0; padding: .75rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -12px 40px var(--shadow); }
   @media (min-width: 46rem) { .sheet { left: 50%; right: auto; bottom: auto; top: 50%; transform: translate(-50%, -50%); width: 32rem; max-height: 85%; border-radius: 1.25rem; } }
   .sheet-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .5rem; }
@@ -267,7 +279,7 @@
 
   /* ---- first-run introduction ---- */
   .intro { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; overflow-y: auto; background: var(--bg);
-           padding: .5rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px)); }
+           padding: calc(.75rem + env(safe-area-inset-top, 0px)) calc(1.25rem + env(safe-area-inset-right, 0px)) calc(1.25rem + env(safe-area-inset-bottom, 0px)) calc(1.25rem + env(safe-area-inset-left, 0px)); }
   .intro-top { display: flex; justify-content: space-between; align-items: center; max-width: 30rem; width: 100%; margin: 0 auto; }
   .intro-dots { display: flex; gap: .375rem; }
   .intro-dots i { width: 1.75rem; height: .25rem; border-radius: 2px; background: var(--line); }
@@ -434,6 +446,7 @@
             <select id="listenIn"></select>
             <p class="hint" id="listenHint"></p>
           </div>
+          <div class="hdbox" id="setHd"></div>
           <details class="more" id="voicesMore">
             <summary data-i18n="voicesMore">Voices (optional)</summary>
             <p class="hint" data-i18n="voicesMoreD"></p>
@@ -617,6 +630,7 @@
     <p class="hint" id="listenHint2"></p>
     <p class="warn" id="sheetVoiceWarn" hidden></p>
   </div>
+  <div class="hdbox inset" id="sheetHd"></div>
 </div>
 
 <div class="sheet" id="webSheet" role="dialog" aria-modal="true" aria-labelledby="webH" hidden>
@@ -726,7 +740,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '1.1.0';
+  const APP_VERSION = '1.2.0';
   const SITE = 'https://firedragonai.github.io/';
   // Feedback goes through the developer contact on the Play page: no address is
   // built into the app.
@@ -751,10 +765,10 @@
       photoLang: 'Text language in photos',
       tryExample: 'New here?', tryExampleBtn: 'Hear an example',
       continueTitle: 'Continue listening', continueBtn: 'Continue',
-      homeNote: 'Read aloud with your phone’s own voices. What you read stays on this phone; only web pages and translations use the internet.',
+      homeNote: 'Read aloud with your phone’s own voices, or natural voices online. What you read stays on this phone; only web pages, translations and natural voices use the internet.',
       whatsNewTitle: 'New in this version',
-      whatsNewBody: 'A library that remembers where you stopped, sharing from other apps, speed changes that apply at once, and simpler controls.',
-      whatsNewTour: 'Show me around', dismiss: 'Dismiss',
+      whatsNewBody: 'Natural voices: turn on Google’s Chirp 3 HD voices and choose from 30 speakers. 20,000 characters a day free.',
+      whatsNewTour: 'Try natural voices', dismiss: 'Dismiss',
 
       libTitle: 'Library', filterAll: 'All', filterListening: 'In progress', filterDone: 'Finished',
       libEmpty: 'Nothing here yet', libEmptyBody: 'Everything you listen to is kept here, on this phone only, so you can pick up where you left off.',
@@ -774,7 +788,7 @@
       voiceFor: (l) => `Voice for ${l}`, auto: 'Automatic (best match)', preview: (l) => `Play a sample of the ${l} voice`,
       noVoice: (l) => `This phone has no ${l} voice. Add one in Android Settings → Text-to-speech output, then reopen the app.`,
       noVoiceWeb: (l) => `This browser has no ${l} voice. Google Chrome and Microsoft Edge come with online voices for many languages; you can also add one in your computer’s speech settings.`,
-      voicesMore: 'Voices (optional)', voicesMoreD: 'Chosen automatically for each language and your region. Pick one only if you prefer another accent or voice.',
+      voicesMore: 'Phone voices (optional)', voicesMoreD: 'Chosen automatically for each language and your region. Pick one only if you prefer another accent or voice.',
       defaultSpeed: 'Reading speed', keepAwake: 'Keep the screen on while reading', keepAwakeD: 'So the phone doesn’t lock in the middle of a text.',
       textSize: 'Text size', sizePreview: 'The quick brown fox · 敏捷的狐狸', theme: 'Theme',
       themeSystem: 'Same as the phone', themeDark: 'Dark', themeLight: 'Light', uiLang: 'App language', langAuto: 'Automatic',
@@ -830,6 +844,19 @@
       ocrLow: (c) => `Recognition was unsure (${c}% confidence), so some words may be wrong. Tap ✎ to fix them.`,
       ocrFailT: 'Text recognition couldn’t start', ocrFail: 'It downloads its engine the first time it is used. Connect to the internet and try again.',
       photo: 'Photo', photos: (n) => `${n} photos`, cancel: 'Cancel', ok: 'OK',
+      hdTitle: 'Natural voices (online)', hdDesc: (n) => `Google’s Chirp 3 HD voices, close to a real person. ${n} characters a day free.`,
+      hdSpeaker: 'Speaker', hdTry: 'Hear this speaker', hdFemale: 'Female voices', hdMale: 'Male voices',
+      hdChars: { firm: 'firm', breezy: 'breezy', soft: 'soft', bright: 'bright', easy: 'easy-going', smooth: 'smooth', clear: 'clear', mature: 'mature',
+                 upbeat: 'upbeat', youthful: 'youthful', forward: 'forward', warm: 'warm', gentle: 'gentle', informative: 'informative', friendly: 'friendly',
+                 gravelly: 'gravelly', breathy: 'breathy', excitable: 'excitable', lively: 'lively', knowledgeable: 'knowledgeable', even: 'even', casual: 'casual' },
+      hdLeft: (n, d) => `Left today: ${n} of ${d} characters.`, hdLeftNone: 'Today’s natural-voice characters are used up. They come back tomorrow.',
+      hdQuota: 'Today’s free natural-voice characters are used up, so the phone’s voice reads on. They come back tomorrow.',
+      hdFull: 'Natural voices have reached today’s limit for everyone, so the phone’s voice reads on. Back tomorrow.',
+      hdOffline: 'The natural voice can’t be reached right now, so the phone’s voice reads instead.',
+      hdVoiceShort: (v) => `${v} (natural voice)`, hdTurnOn: 'Turn on', hdConsentTitle: 'Turn on natural voices?',
+      hdConsentBody: (n) => ['The sentences you play are sent to Google Cloud to be turned into speech. Our server passes them on and keeps nothing; Google’s Cloud privacy terms apply.',
+        `${n} characters a day are free – about 20 minutes of English, or over an hour of Chinese. After that the phone’s voice reads until the next day.`,
+        'It needs the internet. Offline, the phone’s voice reads as before.', 'You can turn it off at any time in Settings.'],
 
       webTitle: 'Read a web page', webLabel: 'Web address', webPh: 'https://…',
       webHint: 'The page is fetched through r.jina.ai, a reader service, because an app running in a browser can’t read other sites directly. Only the address is sent.',
@@ -898,10 +925,10 @@
       photoLang: '图片里的文字语言',
       tryExample: '第一次用？', tryExampleBtn: '听一段示例',
       continueTitle: '继续收听', continueBtn: '继续',
-      homeNote: '用手机自带的声音朗读。你读的内容只留在这台手机上；只有网页和翻译需要联网。',
+      homeNote: '用手机自带的声音朗读，也可以开启联网的自然语音。你读的内容只留在这台手机上；只有网页、翻译和自然语音需要联网。',
       whatsNewTitle: '这一版的新功能',
-      whatsNewBody: '书库会记住你听到哪里；可以从其他 App 分享过来；调语速马上生效；操作更简单。',
-      whatsNewTour: '带我看看', dismiss: '知道了',
+      whatsNewBody: '自然语音：开启 Google Chirp 3 HD 语音，30 位发音人任选，每天免费 2 万字。',
+      whatsNewTour: '试试自然语音', dismiss: '知道了',
 
       libTitle: '书库', filterAll: '全部', filterListening: '在听', filterDone: '读完',
       libEmpty: '这里还是空的', libEmptyBody: '你听过的内容都会保存在这里，只存在这台手机上，下次可以接着听。',
@@ -921,7 +948,7 @@
       voiceFor: (l) => `${l}用哪个声音`, auto: '自动（最匹配）', preview: (l) => `试听${l}声音`,
       noVoice: (l) => `这台手机没有${l}语音。请在安卓「设置 → 文字转语音输出」里添加，然后重新打开本 App。`,
       noVoiceWeb: (l) => `这个浏览器没有${l}语音。Google Chrome 和 Microsoft Edge 自带多种语言的在线语音；也可以在电脑的语音设置里添加。`,
-      voicesMore: '语音（可选）', voicesMoreD: '会按语言和你所在的地区自动选择。只有想换口音或声音时才需要设置。',
+      voicesMore: '手机语音（可选）', voicesMoreD: '会按语言和你所在的地区自动选择。只有想换口音或声音时才需要设置。',
       defaultSpeed: '朗读语速', keepAwake: '朗读时屏幕保持常亮', keepAwakeD: '免得读到一半手机自动锁屏。',
       textSize: '字号', sizePreview: '敏捷的狐狸 · The quick brown fox', theme: '外观',
       themeSystem: '跟随手机', themeDark: '深色', themeLight: '浅色', uiLang: 'App 语言', langAuto: '自动',
@@ -976,6 +1003,19 @@
       ocrLow: (c) => `识别把握不大（可信度 ${c}%），有些字可能不对。点 ✎ 可以修改。`,
       ocrFailT: '文字识别没能启动', ocrFail: '第一次使用需要下载识别引擎。请连上网络后再试。',
       photo: '图片', photos: (n) => `${n} 张图片`, cancel: '取消', ok: '好',
+      hdTitle: '自然语音（联网）', hdDesc: (n) => `Google Chirp 3 HD 语音，接近真人。每天免费 ${n} 字。`,
+      hdSpeaker: '发音人', hdTry: '试听这个发音人', hdFemale: '女声', hdMale: '男声',
+      hdChars: { firm: '沉稳', breezy: '轻快', soft: '柔和', bright: '明亮', easy: '随和', smooth: '顺滑', clear: '清晰', mature: '成熟',
+                 upbeat: '活泼', youthful: '年轻', forward: '爽朗', warm: '温暖', gentle: '温柔', informative: '播报', friendly: '亲切',
+                 gravelly: '低沉', breathy: '气声', excitable: '热情', lively: '生动', knowledgeable: '博学', even: '平稳', casual: '随意' },
+      hdLeft: (n, d) => `今天还剩 ${n} / ${d} 字。`, hdLeftNone: '今天的自然语音额度已用完，明天恢复。',
+      hdQuota: '今天免费的自然语音额度已用完，接着用手机语音读；明天恢复。',
+      hdFull: '今天所有人的自然语音总额度已满，接着用手机语音读；明天恢复。',
+      hdOffline: '自然语音暂时连不上，先用手机语音读。',
+      hdVoiceShort: (v) => `${v}（自然语音）`, hdTurnOn: '开启', hdConsentTitle: '开启自然语音？',
+      hdConsentBody: (n) => ['你播放的句子会发送到 Google Cloud 合成语音。我们的服务器只负责转交，不保存任何内容；适用 Google Cloud 的隐私条款。',
+        `每天免费 ${n} 字，大约是 20 分钟英文或 1 小时以上中文。用完后当天改用手机语音朗读。`,
+        '需要联网。没有网络时，照旧用手机语音朗读。', '随时可以在设置里关闭。'],
 
       webTitle: '朗读网页', webLabel: '网页地址', webPh: 'https://…',
       webHint: '网页通过阅读服务 r.jina.ai 获取，因为在浏览器里运行的 App 不能直接读取其他网站。只会发送这个网址。',
@@ -1251,7 +1291,8 @@
   // users don't download Chinese recognition data on their first scan.
   const DEFAULT_OCR = ([[/^zh[-_](tw|hk|mo)|^zh[-_]hant/i, 'chi_tra+eng'], [/^zh/i, 'chi_sim+eng'], [/^ja/i, 'jpn+eng'], [/^ko/i, 'kor+eng'],
     [/^ru/i, 'rus+eng'], [/^ar/i, 'ara+eng'], [/^hi/i, 'hin+eng'], [/^es/i, 'spa+eng'], [/^pt/i, 'por+eng'], [/^vi/i, 'vie+eng'], [/^(id|in)([-_]|$)/i, 'ind+eng']].find(([re]) => re.test(sysLang)) || [0, 'eng'])[1];
-  const prefs = load('le-prefs', { size: 19, uiLang: 'auto', listenIn: '', ocrLang: DEFAULT_OCR, speakLang: 'auto', voices: {}, rate: 1, keepAwake: true, theme: 'system' });
+  const prefs = load('le-prefs', { size: 19, uiLang: 'auto', listenIn: '', ocrLang: DEFAULT_OCR, speakLang: 'auto', voices: {}, rate: 1, keepAwake: true, theme: 'system',
+                                   hd: false, hdConsent: false, hdVoice: 'Kore' });
   const onboard = load('le-onboard', { intro: false, tips: false, whatsNew: false });
   function saveOnboard() { try { localStorage.setItem('le-onboard', JSON.stringify(onboard)); } catch {} }
   const pickUi = () => STR[prefs.uiLang === 'auto' ? (sysLang.toLowerCase().startsWith('zh') ? 'zh' : 'en') : prefs.uiLang] || STR.en;
@@ -1470,7 +1511,7 @@
     $('views').scrollTop = 0;
     if (name === 'home') renderContinue();
     if (name === 'library') renderLibrary();
-    if (name === 'settings') renderAllVoices();
+    if (name === 'settings') { renderAllVoices(); refreshHdLeft(); }
   }
   // Home is the root: Library and Settings are one Back away from it.
   function goTab(name) {
@@ -1635,6 +1676,28 @@
     $('btnStop').disabled = state === 'idle';
     $('btnPrev').disabled = $('btnNext').disabled = !n;
     updateMini();
+    updateMediaSession();
+  }
+  // Lock-screen and headset controls. They act on the natural voice, which
+  // plays as audio; the phone's own voice has no such controls.
+  let mediaReady = false;
+  function updateMediaSession() {
+    if (!('mediaSession' in navigator)) return;
+    const ms = navigator.mediaSession;
+    if (!mediaReady) {
+      mediaReady = true;
+      const on = (a, f) => { try { ms.setActionHandler(a, f); } catch {} };
+      on('play', () => { if (state === 'paused') resume(); else if (state === 'idle') startPlayback(position); });
+      on('pause', () => pause());
+      on('stop', () => stopAll());
+      on('previoustrack', () => jump(-1));
+      on('nexttrack', () => jump(1));
+    }
+    try {
+      ms.playbackState = state === 'playing' ? 'playing' : state === 'paused' ? 'paused' : 'none';
+      const title = docTitle || 'Listen Everything';
+      if (!ms.metadata || ms.metadata.title !== title) ms.metadata = new MediaMetadata({ title, artist: 'Listen Everything', artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] });
+    } catch {}
   }
 
   // ---------- loading ----------
@@ -1642,7 +1705,7 @@
   function leaveCurrent() {
     if (currentDoc) saveProgress(true);
     generation++;
-    if (synth) synth.cancel();
+    hush();
     resumeAt = null; state = 'idle';
     releaseWakeLock();
     if (recogniser) stopDictation(false);
@@ -1818,6 +1881,153 @@
   function showBanner(msg) { $('bannerMsg').textContent = msg; $('banner').hidden = false; }
   $('bannerClose').onclick = () => { $('banner').hidden = true; };
 
+  // ---------- natural voices (Google Chirp 3 HD, online, opt-in) ----------
+  // Off until the person turns it on and agrees that sentences go to Google to
+  // be spoken. Each sentence is sent to our small server (it holds the Google
+  // key and the daily limits), the audio comes back and plays here. Audio is
+  // kept on the phone, so hearing a text again costs nothing. Whenever it
+  // can't be used -- offline, an unsupported language, the day's limit used,
+  // an error -- that sentence is read by the phone's own voice instead.
+  const HD_API = 'https://listen-tts.wanghuolei.workers.dev';
+  const HD_DAILY = 20000;
+  const HD_LOCALES = ('ar-XA bg-BG bn-IN cmn-CN cs-CZ da-DK de-DE el-GR en-AU en-GB en-IN en-US es-ES es-US et-EE fi-FI fr-CA fr-FR gu-IN he-IL hi-IN hr-HR '
+    + 'hu-HU id-ID it-IT ja-JP kn-IN ko-KR lt-LT lv-LV ml-IN mr-IN nb-NO nl-BE nl-NL pa-IN pl-PL pt-BR ro-RO ru-RU sk-SK sl-SI sr-RS sv-SE sw-KE ta-IN te-IN '
+    + 'th-TH tr-TR uk-UA ur-IN vi-VN yue-HK').split(' ');
+  // Every language has the same 30 speakers, so one choice follows the text
+  // from language to language. [name, gender, character]
+  const HD_VOICES = [['Kore', 'F', 'firm'], ['Aoede', 'F', 'breezy'], ['Achernar', 'F', 'soft'], ['Autonoe', 'F', 'bright'], ['Callirrhoe', 'F', 'easy'],
+    ['Despina', 'F', 'smooth'], ['Erinome', 'F', 'clear'], ['Gacrux', 'F', 'mature'], ['Laomedeia', 'F', 'upbeat'], ['Leda', 'F', 'youthful'],
+    ['Pulcherrima', 'F', 'forward'], ['Sulafat', 'F', 'warm'], ['Vindemiatrix', 'F', 'gentle'], ['Zephyr', 'F', 'bright'],
+    ['Charon', 'M', 'informative'], ['Achird', 'M', 'friendly'], ['Algenib', 'M', 'gravelly'], ['Algieba', 'M', 'smooth'], ['Alnilam', 'M', 'firm'],
+    ['Enceladus', 'M', 'breathy'], ['Fenrir', 'M', 'excitable'], ['Iapetus', 'M', 'clear'], ['Orus', 'M', 'firm'], ['Puck', 'M', 'upbeat'],
+    ['Rasalgethi', 'M', 'informative'], ['Sadachbia', 'M', 'lively'], ['Sadaltager', 'M', 'knowledgeable'], ['Schedar', 'M', 'even'],
+    ['Umbriel', 'M', 'easy'], ['Zubenelgenubi', 'M', 'casual']];
+  const utcDay = () => new Date().toISOString().slice(0, 10);
+  const deviceId = (() => {
+    try { let d = localStorage.getItem('le-device'); if (!d) { d = crypto.randomUUID(); localStorage.setItem('le-device', d); } return d; }
+    catch { return crypto.randomUUID(); }
+  })();
+  function hdLocale(lang) {
+    const n = normLang(lang), base = n.split('-')[0];
+    if (base === 'yue') return 'yue-HK';
+    const b = { zh: 'cmn', no: 'nb', nn: 'nb', iw: 'he', in: 'id' }[base] || base;
+    const opts = HD_LOCALES.filter((l) => l.split('-')[0] === b);
+    if (!opts.length) return '';
+    const own = (navigator.languages || [navigator.language]).map(normLang).find((l) => baseOf(l) === base);
+    let region = (n.split('-')[1] || (own && own.split('-')[1]) || DEFAULT_REGION[base] || '').toUpperCase();
+    if (b === 'es' && region && region !== 'ES') region = 'US';   // Latin American Spanish
+    return opts.find((l) => l.endsWith('-' + region)) || opts.find((l) => l.endsWith('-' + (DEFAULT_REGION[base] || '').toUpperCase())) || opts[0];
+  }
+  let hdOffDay = (() => { try { return localStorage.getItem('le-hd-off') || ''; } catch { return ''; } })();
+  let hdLeft = null, hdWarnedOffline = false;
+  const hdUsable = (lang, text) => prefs.hd && navigator.onLine !== false && hdOffDay !== utcDay() && !!hdLocale(lang) && (!text || text.length <= 1500);
+  const hdMem = new Map();
+  async function sha256(s) {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  }
+  function hdFetch(text, locale, voice) {
+    const k = voice + '|' + locale + '|' + text;
+    if (hdMem.has(k)) return hdMem.get(k);
+    const p = (async () => {
+      const url = 'https://le-hd.cache/' + (await sha256(k));
+      let c = null;
+      try { c = await caches.open('le-hd-v1'); const hit = await c.match(url); if (hit) return await hit.blob(); } catch {}
+      const r = await fetch(HD_API + '/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                                 body: JSON.stringify({ text, locale, voice, device: deviceId }) });
+      if (r.status === 429) { const j = await r.json().catch(() => ({})); throw Object.assign(new Error('quota'), { quota: j.scope || 'dev' }); }
+      if (!r.ok) throw new Error('hd-' + r.status);
+      const left = r.headers.get('X-Remaining');
+      if (left !== null) setHdLeft(+left);
+      const blob = await r.blob();
+      if (c) c.put(url, new Response(blob, { headers: { 'Content-Type': 'audio/mpeg' } })).then(() => trimHdCache(c)).catch(() => {});
+      return blob;
+    })();
+    hdMem.set(k, p);
+    p.catch(() => hdMem.delete(k));
+    if (hdMem.size > 40) hdMem.delete(hdMem.keys().next().value);
+    return p;
+  }
+  async function trimHdCache(c) {
+    const keys = await c.keys();
+    for (const k of keys.slice(0, Math.max(0, keys.length - 600))) await c.delete(k);
+  }
+  function hdFailed(e) {
+    if (e && e.quota) {
+      hdOffDay = utcDay();
+      try { localStorage.setItem('le-hd-off', hdOffDay); } catch {}
+      if (e.quota === 'dev') setHdLeft(0);
+      showBanner(t(e.quota === 'all' ? 'hdFull' : 'hdQuota'));
+    } else if (!hdWarnedOffline) { hdWarnedOffline = true; toast(t('hdOffline')); }
+  }
+  function setHdLeft(n) { hdLeft = Math.max(0, n); renderHdLeft(); }
+
+  let hdEl = null, hdNow = null, hdSettle = null;
+  function hdAudio() {
+    if (hdEl) return hdEl;
+    hdEl = new Audio();
+    hdEl.preload = 'auto';
+    // Paused by the system (a call, another app's sound): become paused here too.
+    hdEl.addEventListener('pause', () => { if (hdSettle && !hdEl.ended) hdSettle(null); });
+    return hdEl;
+  }
+  function hdPlay(blob, startAt, info) {
+    return new Promise((resolve) => {
+      const a = hdAudio(), url = URL.createObjectURL(blob);
+      const done = (v) => {
+        if (hdSettle !== done) return;
+        hdSettle = null; a.onended = a.onerror = null;
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        if (v === true && hdNow) hdNow.active = false;
+        resolve(v);
+      };
+      if (hdSettle) hdSettle(null);
+      hdSettle = done;
+      hdNow = info ? Object.assign({ active: true }, info) : null;
+      a.onended = () => done(true);
+      a.onerror = () => done('fallback');
+      a.src = url;
+      a.playbackRate = prefs.rate;
+      a.preservesPitch = true;
+      a.muted = TEST;
+      if (startAt > 0) a.currentTime = startAt;
+      a.play().catch((e) => done(e && e.name === 'NotAllowedError' ? 'blocked' : 'fallback'));
+    });
+  }
+  function hdPrefetch(j) {
+    const s = sentences[j];
+    if (!s || j > endIdx) return;
+    let text = s.text, lang = s.lang;
+    if (prefs.listenIn && prefs.listenIn.split('-')[0] !== s.lang.split('-')[0]) { if (!s.tr) return; text = s.tr; lang = prefs.listenIn; }
+    if (hdUsable(lang, text)) hdFetch(text, hdLocale(lang), prefs.hdVoice).catch(() => {});
+  }
+  // Resolves like speakSentence (true, null, 'blocked'), or 'fallback' to use the phone's voice.
+  async function speakHD(i, gen, text, lang, from) {
+    let blob;
+    try { blob = await hdFetch(text, hdLocale(lang), prefs.hdVoice); }
+    catch (e) { if (gen !== generation) return null; hdFailed(e); return 'fallback'; }
+    if (gen !== generation) return null;
+    $('voiceInfo').textContent = t('nowVoice', langName(lang), t('hdVoiceShort', prefs.hdVoice));
+    lastBoundary = null; speakingNow = null;
+    const played = hdPlay(blob, from || 0, { i, text });
+    hdPrefetch(i + 1); hdPrefetch(i + 2);
+    return played;
+  }
+  // Stops whatever is speaking: the phone's voice and the natural voice.
+  function hush() {
+    if (synth) synth.cancel();
+    hdNow = null;
+    if (hdSettle) hdSettle(null);
+    if (hdEl && !hdEl.paused) hdEl.pause();
+  }
+  // Where the natural voice has got to: the time in its audio, and about which word.
+  function hdPlace() {
+    if (!hdNow || !hdNow.active || hdNow.i !== position || !hdEl) return null;
+    const tm = hdEl.currentTime, d = hdEl.duration;
+    const frac = d > 0 && isFinite(d) ? Math.min(1, tm / d) : 0;
+    return { i: hdNow.i, text: hdNow.text, char: Math.floor(frac * hdNow.text.length), hdAt: Math.max(0, tm - 1) };
+  }
+
   function speakSentence(i, gen) {
     return new Promise(async (resolve) => {
       const s = sentences[i];
@@ -1826,6 +2036,12 @@
         const tr = await translate(s.text, s.lang, prefs.listenIn);
         if (gen !== generation) return resolve(null);
         if (tr) { if (s.tr !== tr) { s.tr = tr; updateRowTr(i); } text = tr; lang = prefs.listenIn; }
+      }
+      if (hdUsable(lang, text)) {
+        const ra = resumeAt && resumeAt.i === i && resumeAt.text === text ? resumeAt : null;
+        const r = await speakHD(i, gen, text, lang, ra && ra.hdAt);
+        if (r !== 'fallback') { if (r !== null) resumeAt = null; return resolve(r); }
+        if (gen !== generation) return resolve(null);
       }
       if (!synth) { showBanner(t('noSynth')); return resolve('stop'); }
       // After a pause or a speed change, pick up at the word where it stopped.
@@ -1871,6 +2087,8 @@
     pace[s.lang] = pace[s.lang] ? pace[s.lang] * 0.7 + cps * 0.3 : cps;
   }
   function placeNow() {
+    const hp = hdPlace();
+    if (hp) return hp;
     if (lastBoundary && lastBoundary.i === position) return lastBoundary.char > 0 ? Object.assign({}, lastBoundary) : null;
     const s = speakingNow;
     if (!s || s.i !== position) return null;
@@ -1924,7 +2142,7 @@
   function startPlaybackAt(i) {
     if (!sentences.length) return;
     generation++;
-    if (synth) synth.cancel();
+    hush();
     resumeAt = null;
     position = Math.max(0, Math.min(i, sentences.length - 1));
     miniDismissed = false;
@@ -1940,14 +2158,14 @@
     if (state !== 'playing') return;
     resumeAt = placeNow();
     generation++;
-    if (synth) synth.cancel();
+    hush();
     state = 'paused';
     updatePlayer(); markSpeaking(false); releaseWakeLock(); saveProgress(true);
   }
   function resume() { if (state === 'paused') run(++generation); }
   function stopAll() {
     generation++;
-    if (synth) synth.cancel();
+    hush();
     resumeAt = null; state = 'idle'; position = startIdx;
     updatePlayer(); markSpeaking(false); releaseWakeLock();
   }
@@ -1973,7 +2191,7 @@
     if (state !== 'playing') return;
     if (keepPlace) resumeAt = placeNow();
     generation++;
-    if (synth) synth.cancel();
+    hush();
     run(generation);
   }
   let rateTimer = 0;
@@ -1981,6 +2199,7 @@
     prefs.rate = Math.round(Math.max(0.5, Math.min(2, r)) * 100) / 100;
     save(); updateSpeedUI(); updatePlayer();
     clearTimeout(rateTimer);
+    if (hdNow && hdNow.active && hdEl) { hdEl.playbackRate = prefs.rate; return; }
     if (state === 'playing') rateTimer = setTimeout(() => restartCurrent(true), immediate ? 0 : 400);
   }
 
@@ -2432,13 +2651,27 @@
   $('speed').oninput = (e) => setRate(+e.target.value);
   $('speedSet').oninput = (e) => setRate(+e.target.value);
   $('btnSpeed').onclick = () => openSheet('speedSheet', '#speedPresets [aria-pressed="true"]');
-  $('btnVoice').onclick = () => { renderAllVoices(); openSheet('voiceSheet', '#listenIn2'); };
+  $('btnVoice').onclick = () => { renderAllVoices(); refreshHdLeft(); openSheet('voiceSheet', '#listenIn2'); };
 
   // ---------- settings ----------
   function applyTheme() {
     if (prefs.theme === 'dark' || prefs.theme === 'light') document.documentElement.dataset.theme = prefs.theme;
     else delete document.documentElement.dataset.theme;
+    syncBars();
   }
+  // Android paints its status bar in the page's theme colour (and picks dark or
+  // light icons to match), so it is kept the colour of whatever is at the top:
+  // the reader's bar, or the page behind the tabs.
+  function syncBars() {
+    let m = document.querySelector('meta[name="theme-color"]');
+    if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); }
+    const top = !$('intro').hidden ? 'intro' : !$('reader').hidden ? '.rbar' : 'body';
+    const el = top === 'intro' ? $('intro') : top === 'body' ? document.body : document.querySelector(top);
+    const c = el && getComputedStyle(el).backgroundColor;
+    if (c && m.content !== c) m.content = c;
+  }
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => syncBars());
+  new MutationObserver(() => syncBars()).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
   function applySize() {
     document.documentElement.style.setProperty('--reading-size', `${prefs.size / 16}rem`);
     $('sizeSet').value = String(prefs.size);
@@ -2522,6 +2755,79 @@
     const w = $('sheetVoiceWarn');
     w.hidden = !missing.length;
     if (missing.length) { w.innerHTML = ic('alert') + '<span></span>'; w.lastChild.textContent = noVoiceText(missing.map(langName).join(', ')); }
+  }
+  // ---------- natural voices: settings (in Settings and in the reader's language sheet) ----------
+  const fmtNum = (n) => Number(n).toLocaleString(isZh() ? 'zh-CN' : 'en');
+  function renderHd() {
+    const chars = t('hdChars'), focused = document.activeElement && document.activeElement.id;
+    for (const [id, sfx] of [['setHd', ''], ['sheetHd', '2']]) {
+      const box = $(id);
+      box.innerHTML = `<label class="row" for="hdOn${sfx}"><span class="grow"><span>${esc(t('hdTitle'))}<span class="badge">HD</span></span>`
+        + `<small>${esc(t('hdDesc', fmtNum(HD_DAILY)))}</small></span><input type="checkbox" role="switch" id="hdOn${sfx}"></label>`
+        + `<div class="field"${prefs.hd ? '' : ' hidden'}><label for="hdVoice${sfx}">${esc(t('hdSpeaker'))}</label>`
+        + `<div class="inline"><select id="hdVoice${sfx}"></select><button class="ibtn" type="button" id="hdTry${sfx}" aria-label="${esc(t('hdTry'))}">${ic('play')}</button></div>`
+        + `<p class="left" data-hdleft aria-live="polite"></p></div>`;
+      const sel = $('hdVoice' + sfx);
+      for (const g of ['F', 'M']) {
+        const og = document.createElement('optgroup');
+        og.label = t(g === 'F' ? 'hdFemale' : 'hdMale');
+        for (const [name, gender, c] of HD_VOICES) {
+          if (gender !== g) continue;
+          const o = document.createElement('option');
+          o.value = name; o.textContent = `${name} · ${chars[c] || c}`;
+          og.appendChild(o);
+        }
+        sel.appendChild(og);
+      }
+      sel.value = prefs.hdVoice;
+      const on = $('hdOn' + sfx);
+      on.checked = prefs.hd;
+      on.onchange = (e) => toggleHd(e.target.checked);
+      sel.onchange = (e) => { prefs.hdVoice = e.target.value; save(); renderHd(); if (state === 'playing') restartCurrent(false); };
+      $('hdTry' + sfx).onclick = (e) => previewHd(e.currentTarget);
+    }
+    if (focused && /^hd/.test(focused) && $(focused)) $(focused).focus({ preventScroll: true });
+    renderHdLeft();
+  }
+  function renderHdLeft() {
+    const msg = hdOffDay === utcDay() && !hdLeft ? t('hdLeftNone') : hdLeft === null ? '' : t('hdLeft', fmtNum(hdLeft), fmtNum(HD_DAILY));
+    document.querySelectorAll('[data-hdleft]').forEach((el) => { el.textContent = msg; });
+  }
+  let hdLeftAsked = 0;
+  async function refreshHdLeft() {
+    if (!prefs.hd || Date.now() - hdLeftAsked < 60000 || navigator.onLine === false) return;
+    hdLeftAsked = Date.now();
+    try {
+      const r = await fetch(HD_API + '/left', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device: deviceId }) });
+      if (r.ok) setHdLeft((await r.json()).left);
+    } catch {}
+  }
+  function toggleHd(on) {
+    if (on && !prefs.hdConsent) {
+      renderHd();
+      notice(t('hdConsentTitle'), t('hdConsentBody', fmtNum(HD_DAILY)), [
+        { label: t('cancel') },
+        { label: t('hdTurnOn'), primary: true, run: () => { prefs.hdConsent = true; setHd(true); } },
+      ]);
+      return;
+    }
+    setHd(on);
+  }
+  function setHd(on) {
+    prefs.hd = on; save(); renderHd();
+    if (on) refreshHdLeft();
+    if (state === 'playing') restartCurrent(true);
+  }
+  async function previewHd(btn) {
+    if (state === 'playing') pause();
+    hush();
+    const l = baseOf(prefs.listenIn || (isZh() ? 'zh' : sysLang));
+    const lang = VOICE_SAMPLE[l] && hdLocale(l) ? l : 'en';
+    if (!hdUsable(lang)) { toast(t(hdOffDay === utcDay() ? 'hdLeftNone' : 'hdOffline')); return; }
+    btn.disabled = true;
+    try { hdPlay(await hdFetch(VOICE_SAMPLE[lang], hdLocale(lang), prefs.hdVoice), 0, null); }
+    catch (e) { hdFailed(e); }
+    finally { btn.disabled = false; }
   }
   function previewVoice(l) {
     if (!synth) return;
@@ -2819,8 +3125,13 @@
   $('btnReplayTips').onclick = () => {
     if (sentences.length && !editing) { openReader(); setTimeout(startTips, 350); } else tryExample(true);
   };
-  $('wnTour').onclick = () => { onboard.whatsNew = true; saveOnboard(); $('whatsNew').hidden = true; tryExample(true); };
-  $('wnDismiss').onclick = () => { onboard.whatsNew = true; saveOnboard(); $('whatsNew').hidden = true; $('homeH').focus({ preventScroll: true }); };
+  // "What's new" now announces natural voices (1.2), to everyone who has used the app before.
+  $('wnTour').onclick = () => {
+    onboard.hdNews = true; saveOnboard(); $('whatsNew').hidden = true;
+    goTab('settings');
+    setTimeout(() => { $('setHd').scrollIntoView({ block: 'center' }); if (!prefs.hd) toggleHd(true); else $('hdOn').focus(); }, 50);
+  };
+  $('wnDismiss').onclick = () => { onboard.hdNews = true; saveOnboard(); $('whatsNew').hidden = true; $('homeH').focus({ preventScroll: true }); };
 
   // ---------- strings into the page ----------
   function applyStrings() {
@@ -2830,7 +3141,7 @@
     document.querySelectorAll('[data-i18n-ph]').forEach((el) => { const v = t(el.dataset.i18nPh); if (typeof v === 'string') el.placeholder = v; });
     $('versionLine').textContent = t('version', APP_VERSION);
     fillListenIn(); updateListenHint(); fillOcr(); renderSpeedPresets(); updateSpeedUI();
-    renderReaderHead(); renderRange(); updatePlayer(); renderAllVoices();
+    renderReaderHead(); renderRange(); updatePlayer(); renderAllVoices(); renderHd();
     if (recogniser) $('edMicLabel').textContent = t('speakStop');
     if (!$('intro').hidden) { renderFeats(); setIntroPage(introPage); }
     if (tab === 'library') renderLibrary();
@@ -2847,7 +3158,7 @@
   if (!(navigator.clipboard && navigator.clipboard.readText)) $('srcPaste').hidden = true;
   if (!handleLaunch()) {
     if (!onboard.intro && !hadPrefs) showIntro();
-    else if (hadPrefs && !onboard.intro && !onboard.whatsNew) $('whatsNew').hidden = false;
+    else if (hadPrefs && !onboard.hdNews && !prefs.hd) $('whatsNew').hidden = false;
   }
   if (TEST) {
     window.LE_TEST = {

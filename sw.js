@@ -9,6 +9,7 @@
 // when a feature first needs them. Their addresses carry exact versions, so once
 // fetched they are kept: after one use, PDFs, Word files and photo recognition
 // also work offline. (Tesseract keeps its own language data in IndexedDB.)
+// le-hd-* holds natural-voice audio the page made; it is the page's, never cleared here.
 const CACHE = 'listen-everything-v3';
 const LIBS = 'listen-everything-libs-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg'];
@@ -21,7 +22,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== LIBS).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== LIBS && !k.startsWith('le-hd')).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

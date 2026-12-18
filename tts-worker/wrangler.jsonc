@@ -1,0 +1,18 @@
+// Listen Everything natural voices (Chirp 3 HD). Deploy: npx wrangler deploy
+// Secrets (never in this file): GOOGLE_TTS_KEY (API key restricted to Text-to-Speech), SALT.
+{
+  "name": "listen-tts",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "ALLOWED_ORIGINS": "https://firedragonai.github.io,http://localhost:8771",
+    // Characters per day (UTC). GLOBAL_DAILY x 30 stays inside Google's 1M/month free tier.
+    "DEVICE_DAILY": "20000",
+    "IP_DAILY": "60000",
+    "GLOBAL_DAILY": "33000"
+  },
+  "durable_objects": { "bindings": [{ "name": "QUOTA", "class_name": "Quota" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Quota"] }]
+}

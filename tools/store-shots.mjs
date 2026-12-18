@@ -61,7 +61,7 @@ const open = (id, at, play) => `const d = (await LE_TEST.DB.list()).find(x => x.
 
 // [file, headline, supporting line, page setup, { listenIn: true } to list the Listen-in languages]
 const SHOTS = [
-  ['01-listen-to-anything', 'Listen to anything', 'Text, PDF and Word files, photos of pages, web pages',
+  ['01-listen-to-anything', 'Speak to write. Listen to read.', 'Type, paste or speak. PDF and Word, photos of pages, web pages.',
     `LE_TEST.goTab('library'); LE_TEST.goTab('home'); ${wait(300)} document.getElementById('views').scrollTop = 0;`],
   ['02-follow-along', 'Follow every sentence', 'The one being read lights up. Tap any sentence to jump there.',
     open('tea', 2, true)],
@@ -73,7 +73,7 @@ const SHOTS = [
     `history.back(); ${wait(300)} LE_TEST.pause(); LE_TEST.closeReader(); ${wait(300)} LE_TEST.goTab('library'); ${wait(400)}`],
   ['06-listen-in', 'Hear it in another language', 'Translated as you listen, into any of these:',
     `LE_TEST.goTab('home'); ${wait(200)} ${open('tea', 1, false)} document.getElementById('listenIn2').value = 'es'; document.getElementById('btnVoice').click(); ${wait(300)} document.getElementById('listenIn2').value = 'es'; document.getElementById('listenIn2').dispatchEvent(new Event('change')); ${wait(300)}`, { listenIn: true }],
-  ['07-private', 'Private by design', 'No account. No ads. No tracking. Your texts stay on your phone.',
+  ['07-private', 'Private by design', 'No account. No tracking. Your texts stay on your phone.',
     `history.back(); ${wait(300)} LE_TEST.closeReader(); ${wait(300)} LE_TEST.showIntro(); ${wait(400)}`],
 ];
 
@@ -113,7 +113,7 @@ await withPage({ width: 1080, height: 1920, scale: 1, mobile: false, dark: true 
       p{font-size:38px;line-height:1.3;margin:0;color:#C9D2DE}
       .phone{height:100%;aspect-ratio:1080/1920;border-radius:56px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 10px #2A2E36}
       .phone img{width:100%;height:100%;display:block}
-    </style></head><body><div class="top"><h1>${esc(head)}</h1><p>${esc(sub)}</p>${opts && opts.listenIn ? `<div class="chips">${listenIn.map(([code, name]) => `<span lang="${code}">${esc(name)}</span>`).join('')}</div>` : ''}</div><div class="stage"><div class="phone"><img src="data:image/png;base64,${img}"></div></div></body></html>`;
+    </style></head><body><div class="top"><h1>${esc(head).replace(/\. /g, '.<br>')}</h1><p>${esc(sub)}</p>${opts && opts.listenIn ? `<div class="chips">${listenIn.map(([code, name]) => `<span lang="${code}">${esc(name)}</span>`).join('')}</div>` : ''}</div><div class="stage"><div class="phone"><img src="data:image/png;base64,${img}"></div></div></body></html>`;
     const tmp = join(raw, `${file}.html`);
     writeFileSync(tmp, html);
     await page.goto('file:///' + tmp.replace(/\\/g, '/'));

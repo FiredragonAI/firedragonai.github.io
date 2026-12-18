@@ -35,7 +35,7 @@
 <main class="wrap">
 
 <h1>Listen Everything 隐私政策</h1>
-<p class="sub">最后更新：2026年10月16日</p>
+<p class="sub">最后更新：2026年12月17日（新增「自然语音」）</p>
 
 <p>Listen Everything 是一个把文字读出来的工具。<strong>它没有账号，不收集任何个人信息，不做广告，不做统计分析，也没有自己的服务器保存你的任何内容。</strong></p>
 
@@ -46,6 +46,7 @@
 <table>
   <tr><th>功能</th><th>发送了什么</th><th>发给谁</th></tr>
   <tr><td>朗读</td><td>不发送。使用设备自带的语音引擎</td><td>——</td></tr>
+  <tr><td>自然语音（HD，默认关闭）</td><td>开启后（开启时会先征得你同意），正在朗读的句子会经过我们的转发服务器（Cloudflare Workers）送到 Google Cloud Text-to-Speech 合成语音；同时附带一个随机生成的安装编号，只用于计算每天的免费字数。服务器不保存句子和音频，只保存当天的字数计数（编号和网络地址都先做单向哈希），两天后删除。合成好的音频保存在你的设备上，重听不再发送</td><td>我们的转发服务器（Cloudflare）、Google Cloud</td></tr>
   <tr><td>打开文件（TXT、Markdown、HTML、Word、PDF）</td><td>不发送。文件在 App 内解析；第一次打开 PDF 或 Word 时会下载对应的解析程序</td><td>cdnjs（仅下载程序文件）</td></tr>
   <tr><td>拍照识字</td><td>不发送图片。识别在 App 内完成；第一次使用时下载识别引擎和语言数据</td><td>cdnjs、jsDelivr、tessdata（仅下载程序文件）</td></tr>
   <tr><td>从其他 App 分享过来</td><td>分享的文字不发送。分享的是链接时，要你点「朗读」后才会去获取，规则同「读取网页」</td><td>——</td></tr>
@@ -57,7 +58,7 @@
 </div>
 
 <div class="box">
-  <strong>重点：</strong>不开语音输入、不开翻译、不用网页功能，你读的任何东西都不会离开你的设备。界面字体（Google Fonts）和上面提到的程序文件会从网上下载，这些请求不包含你读的任何内容。
+  <strong>重点：</strong>不开自然语音、语音输入、翻译，不用网页功能，你读的任何东西都不会离开你的设备。界面字体（Google Fonts）和上面提到的程序文件会从网上下载，这些请求不包含你读的任何内容。
 </div>
 
 <h2>权限</h2>
@@ -72,6 +73,7 @@
 <ul>
   <li><strong>书库</strong>：你打开过的文字（只有文字，不含图片和原文件）和朗读进度，保存在 App 的本地存储（IndexedDB）里，方便下次接着听。它不会同步，也不会发给任何人。可以在书库里逐条删除，或在「设置 → 清空书库」一次删除；卸载 App 或清除它的存储也会全部删除。</li>
   <li><strong>设置</strong>：字号、语速、主题、界面语言、朗读语言、选择的声音、是否看过新手引导，保存在 <code>localStorage</code> 里。</li>
+  <li><strong>自然语音</strong>：随机安装编号、选择的发音人，以及合成好的音频（最多约 600 句，存在浏览器缓存里，供重听）。清除 App 存储即删除。</li>
 </ul>
 
 <h2>反馈</h2>
@@ -85,6 +87,8 @@
   <li>MyMemory 翻译：<a href="https://mymemory.translated.net/doc/privacy.php" rel="noopener">mymemory.translated.net/doc/privacy.php</a></li>
   <li>Jina Reader：<a href="https://jina.ai/legal/" rel="noopener">jina.ai/legal</a></li>
   <li>语音识别遵循你所用浏览器厂商的隐私政策（如 Google Chrome）。</li>
+  <li>Google Cloud（自然语音）：<a href="https://cloud.google.com/terms/cloud-privacy-notice" rel="noopener">cloud.google.com/terms/cloud-privacy-notice</a></li>
+  <li>Cloudflare（转发服务器）：<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">cloudflare.com/privacypolicy</a></li>
 </ul>
 
 <h2>变更与联系</h2>
@@ -94,7 +98,7 @@
 
 <h1 lang="en">Privacy Policy</h1>
 <div lang="en">
-<p class="sub">Last updated: 16 October 2026</p>
+<p class="sub">Last updated: 17 December 2026 (natural voices added)</p>
 
 <p>Listen Everything reads text aloud. <strong>It has no accounts, collects no personal information, shows no ads, runs no analytics, and keeps nothing on any server of ours.</strong></p>
 
@@ -105,6 +109,7 @@
 <table>
   <tr><th>Feature</th><th>What is sent</th><th>To whom</th></tr>
   <tr><td>Reading aloud</td><td>Nothing. Uses the device's own voices</td><td>—</td></tr>
+  <tr><td>Natural voices (HD, off by default)</td><td>Once you turn them on (the app asks first), the sentences being read go through our relay server (Cloudflare Workers) to Google Cloud Text-to-Speech, with a randomly generated installation number used only to count the free characters per day. The server keeps no sentences and no audio, only the day's character counts (number and network address hashed one way first), deleted after two days. The audio is kept on your device, so listening again sends nothing</td><td>Our relay server (Cloudflare), Google Cloud</td></tr>
   <tr><td>Opening files (TXT, Markdown, HTML, Word, PDF)</td><td>Nothing. Files are read inside the app; the PDF and Word readers are downloaded the first time they are needed</td><td>cdnjs (program files only)</td></tr>
   <tr><td>Text in photos</td><td>No image is sent. Recognition runs inside the app; the engine and language data are downloaded on first use</td><td>cdnjs, jsDelivr, tessdata (program files only)</td></tr>
   <tr><td>Sharing in from another app</td><td>Shared text is not sent. A shared link is fetched only after you tap Read aloud, as for web pages</td><td>—</td></tr>
@@ -116,7 +121,7 @@
 </div>
 
 <div class="box">
-  <strong>In short:</strong> leave speech input, translation and web pages alone, and nothing you read ever leaves your device. The interface font (Google Fonts) and the program files above are downloaded from the web; those requests contain nothing you read.
+  <strong>In short:</strong> leave natural voices, speech input, translation and web pages alone, and nothing you read ever leaves your device. The interface font (Google Fonts) and the program files above are downloaded from the web; those requests contain nothing you read.
 </div>
 
 <h2>Permissions</h2>
@@ -131,6 +136,7 @@
 <ul>
   <li><strong>Library</strong>: the texts you open (text only — no images or original files) and where you stopped, kept in the app's local storage (IndexedDB) so you can continue later. Never synced, never sent. Delete items one by one in the library, or all at once in Settings → Clear the library; uninstalling the app or clearing its storage deletes it too.</li>
   <li><strong>Settings</strong>: text size, speed, theme, interface language, listening language, chosen voices, and whether you have seen the introduction, kept in <code>localStorage</code>.</li>
+  <li><strong>Natural voices</strong>: the random installation number, the chosen speaker, and the audio already made (up to about 600 sentences, in the browser cache, for listening again). Clearing the app's storage removes them.</li>
 </ul>
 
 <h2>Feedback</h2>
